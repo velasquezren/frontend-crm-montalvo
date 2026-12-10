@@ -66,7 +66,7 @@ describe('constancia mensual de entregas', () => {
     [...raiz.querySelectorAll('button')].find(b => b.textContent?.includes('Imprimir')) as HTMLButtonElement;
 
   it('trae todas las páginas antes de dejar imprimir, y cada aviso dice número, entrega y apertura', async () => {
-    const raiz = montar();
+    const raiz = montar('/imprimir/constancia-resultados?mes=2026-10');
     await asentar();
     const primera = http.expectOne(r => r.url.endsWith('/resultados/constancia') && r.params.get('pagina') === '1');
     expect(primera.request.params.get('limite')).toBe('100');
@@ -173,7 +173,8 @@ describe('constancia mensual de entregas', () => {
   });
 
   it('imprimir primero registra quién imprime, lo pone en la cabecera y después abre el diálogo', async () => {
-    const raiz = montar('/imprimir/constancia-resultados?tipo=ECOGRAFIA');
+    /* El mes, explícito: por defecto es «el anterior a hoy» y el test no puede depender del día. */
+    const raiz = montar('/imprimir/constancia-resultados?mes=2026-10&tipo=ECOGRAFIA');
     await asentar();
     http.expectOne(r => r.url.endsWith('/resultados/constancia')).flush(pagina(1, [fila(1)], 1, 1));
     await asentar();
