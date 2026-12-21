@@ -760,44 +760,30 @@
 
   <!-- ── Modal Template: Motivo de pérdida (CDK Overlay) ──────────── -->
   <ng-template #modalMotivoPerdidaTemplate>
-    <div class="bg-white rounded-2xl shadow-lifted border border-border max-w-sm w-full pointer-events-auto animate-modal-pop">
-      @if (ventaParaMotivo(); as v) {
-        <div class="flex items-center justify-between px-5 py-4 border-b border-border bg-bg-workspace/40">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-critical-bg flex items-center justify-center text-critical shrink-0">
-              <app-icon name="x-circle" [size]="15" />
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-text-dark leading-tight truncate">Marcar venta como perdida</h3>
-              <p class="text-2xs text-text-muted mt-0.5 truncate">{{ v.cliente | nombreCliente }} · {{ v.producto }}</p>
-            </div>
-          </div>
-          <app-button variant="ghost" size="sm" [circle]="true" icon="x" ariaLabel="Cerrar" (clicked)="cerrarMotivoPerdidaVenta()" />
-        </div>
-
-        <div class="p-5 space-y-1.5">
+    @if (ventaParaMotivo(); as v) {
+      <app-modal titulo="Marcar venta como perdida" [subtitulo]="(v.cliente | nombreCliente) + ' · ' + v.producto" icono="x-circle" [critico]="true" (cerrar)="cerrarMotivoPerdidaVenta()">
+        <div class="space-y-2">
           <app-input
             label="Motivo (queda en el registro de auditoría)"
             placeholder="Ej. Se fue con la competencia, no pudo pagar, canceló…"
             [(value)]="motivoPerdidaTexto" />
-          <p class="text-2xs text-text-muted">
+          <p class="text-xs text-text-muted leading-relaxed">
             Mínimo 3 caracteres. Sin motivo no se puede: dentro de tres meses nadie
             sabría si fue un error o una decisión concreta.
           </p>
-
-          <div class="flex justify-end pt-3">
-            <app-button
-              variant="primary"
-              size="sm"
-              [disabled]="motivoPerdidaTexto().trim().length < 3"
-              [loading]="cambiandoEstado()"
-              (clicked)="confirmarMotivoPerdidaVenta()">
-              Marcar perdida
-            </app-button>
-          </div>
         </div>
-      }
-    </div>
+        <div pie>
+          <app-button variant="ghost" [disabled]="cambiandoEstado()" (clicked)="cerrarMotivoPerdidaVenta()">Volver</app-button>
+          <app-button
+            variant="critical"
+            [disabled]="motivoPerdidaTexto().trim().length < 3"
+            [loading]="cambiandoEstado()"
+            (clicked)="confirmarMotivoPerdidaVenta()">
+            Marcar perdida
+          </app-button>
+        </div>
+      </app-modal>
+    }
   </ng-template>
 
 </div>

@@ -566,40 +566,23 @@
      MODAL: MOTIVO DE PÉRDIDA — el backend lo exige al marcar PERDIDO
      ═════════════════════════════════════════════════════════════════════════════ -->
 <ng-template #modalMotivoPerdida>
-  <div class="pointer-events-auto w-full max-w-md bg-white rounded-2xl shadow-lifted border border-border overflow-hidden animate-modal-pop">
-    @if (leadParaPerder(); as l) {
-      <div class="flex items-center justify-between px-6 py-4.5 border-b border-border bg-white shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-critical-bg flex items-center justify-center text-critical shrink-0">
-            <app-icon name="x-circle" [size]="18" />
-          </div>
-          <div class="min-w-0">
-            <h3 class="text-sm font-bold text-text-dark leading-tight truncate">Marcar lead como perdido</h3>
-            <p class="text-xs text-text-muted mt-0.5 truncate">{{ l.cliente | nombreCliente }}</p>
-          </div>
-        </div>
-        <app-button variant="ghost" size="sm" [circle]="true" icon="x" ariaLabel="Cerrar" (clicked)="cerrarMotivoPerdida()" />
-      </div>
-
-      <div class="p-6 space-y-3">
+  @if (leadParaPerder(); as l) {
+    <app-modal titulo="Marcar lead como perdido" [subtitulo]="l.cliente | nombreCliente" icono="x-circle" [critico]="true" (cerrar)="cerrarMotivoPerdida()">
+      <div class="space-y-2">
         <app-input
           label="Motivo (queda en el registro de auditoría) *"
           placeholder="Ej. No contestó llamadas, precio muy alto, eligió otra clínica…"
           [(value)]="motivoPerdidaTexto" />
         <p class="text-xs text-text-muted leading-relaxed">
-          Mínimo 3 caracteres. El motivo es requerido por trazabilidad comercial para comprender las razones de no cierre.
+          Mínimo 3 caracteres. Sirve para entender después por qué no se cerró.
         </p>
-
-        <div class="flex items-center justify-end pt-3 border-t border-border">
-          <app-button
-            variant="primary"
-            size="sm"
-            [disabled]="motivoPerdidaTexto().trim().length < 3"
-            (clicked)="confirmarMotivoPerdida()">
-            Confirmar pérdida
-          </app-button>
-        </div>
       </div>
-    }
-  </div>
+      <div pie>
+        <app-button variant="ghost" (clicked)="cerrarMotivoPerdida()">Volver</app-button>
+        <app-button variant="critical" [disabled]="motivoPerdidaTexto().trim().length < 3" (clicked)="confirmarMotivoPerdida()">
+          Marcar perdido
+        </app-button>
+      </div>
+    </app-modal>
+  }
 </ng-template>

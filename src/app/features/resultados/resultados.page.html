@@ -224,18 +224,14 @@
 
 <!-- Enviar cuesta dinero y no se puede deshacer: se confirma a quién va. -->
 <ng-template #confirmar>
-  <div
-    class="pointer-events-auto w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto bg-background rounded-2xl shadow-lifted p-6 animate-modal-pop"
-    role="dialog" cdkTrapFocus [cdkTrapFocusAutoCapture]="true"
-    aria-modal="true"
-    aria-labelledby="titulo-envio">
+  <app-modal
+    [titulo]="candidato()?.renovar ? 'Renovar el enlace y enviar aviso' : candidato()?.fila?.aviso ? 'Reintentar el aviso por WhatsApp' : 'Enviar aviso por WhatsApp'"
+    icono="message-circle"
+    (cerrar)="cerrarConfirmacion()">
     @if (candidato(); as c) {
       @let fila = c.fila;
-      <h2 id="titulo-envio" class="text-base font-bold text-text-dark">
-        {{ c.renovar ? 'Renovar el enlace y enviar aviso' : fila.aviso ? 'Reintentar el aviso por WhatsApp' : 'Enviar aviso por WhatsApp' }}
-      </h2>
       @if (problemaDeEntrega(fila); as problema) {
-        <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+        <p class="text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
           El intento anterior falló. {{ problema }} Reenvía cuando hayas revisado la causa.
         </p>
       }
@@ -262,27 +258,22 @@
         WhatsApp puede generar un cargo y el envío no se puede deshacer.
       </p>
     }
-    <div class="mt-6 flex flex-col-reverse sm:flex-row sm:flex-wrap justify-end gap-3">
+    <div pie>
       <app-button variant="ghost" (clicked)="cerrarConfirmacion()">Cancelar</app-button>
       <app-button icon="message-circle" (clicked)="confirmarEnvio()">
         {{ candidato()?.renovar ? 'Renovar y enviar' : candidato()?.fila?.aviso ? 'Reintentar aviso' : 'Enviar aviso' }}
       </app-button>
     </div>
-  </div>
+  </app-modal>
 </ng-template>
 
 <!-- El aviso va al número de la FICHA del CRM, no al del portal. Corregirlo
      aquí evita salir a Clientes y volver, con el mensaje ya a punto de salir. -->
 <ng-template #editarTelefono>
-  <form
-    class="pointer-events-auto w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto bg-background rounded-2xl shadow-lifted p-6 animate-modal-pop"
-    role="dialog" cdkTrapFocus [cdkTrapFocusAutoCapture]="true"
-    aria-modal="true"
-    aria-labelledby="titulo-telefono"
-    (submit)="$event.preventDefault(); guardarTelefono()">
+  <app-modal [titulo]="'Corregir teléfono de ' + (editando()?.nombre ?? 'la ficha')" icono="phone" ancho="sm" (cerrar)="cerrarTelefono()">
+   <form (submit)="$event.preventDefault(); guardarTelefono()">
     @if (editando(); as ficha) {
-      <h2 id="titulo-telefono" class="text-base font-bold text-text-dark">Corregir teléfono de {{ ficha.nombre }}</h2>
-      <p class="mt-2 text-sm text-text-muted">Cambiarás el teléfono de la ficha del paciente en todo el CRM. Los próximos mensajes usarán este número; no es un destino temporal para una prueba.</p>
+      <p class="text-sm text-text-muted">Cambiarás el teléfono de la ficha del paciente en todo el CRM. Los próximos mensajes usarán este número; no es un destino temporal para una prueba.</p>
       <p class="mt-2 text-sm text-text-dark">Guardar no envía ni reenvía el informe. Confirma con el paciente que este es su número de WhatsApp.</p>
       @if (ficha.avisoPrevio) {
         <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
@@ -306,7 +297,7 @@
         }
       </div>
     }
-    <div class="mt-6 flex flex-col-reverse sm:flex-row sm:flex-wrap justify-end gap-3">
+    <div class="mt-5 flex flex-wrap justify-end gap-2">
       <app-button variant="ghost" [disabled]="guardandoTelefono()" (clicked)="cerrarTelefono()">Cancelar</app-button>
       <app-button
         type="submit"
@@ -316,23 +307,21 @@
         Guardar sin enviar
       </app-button>
     </div>
-  </form>
+   </form>
+  </app-modal>
 </ng-template>
 
 <!-- El portal conoce a la paciente y el CRM no: la importación de FileMaker
      dejó fuera las fichas sin celular. Lo único que falta es el número. -->
 <ng-template #crearFicha>
-  <form
-    class="pointer-events-auto w-full max-w-sm bg-background rounded-2xl shadow-lifted p-6 animate-modal-pop"
-    role="dialog" cdkTrapFocus [cdkTrapFocusAutoCapture]="true"
-    aria-modal="true"
-    aria-labelledby="titulo-alta"
-    (submit)="$event.preventDefault(); alEnviarAlta()">
+  <app-modal
+    [titulo]="vinculable() ? '¿Es la misma paciente?' : 'Crear la ficha de ' + (creando()?.pacientePortal?.nombre ?? 'la paciente')"
+    icono="user-plus"
+    ancho="sm"
+    (cerrar)="cerrarAlta()">
+   <form (submit)="$event.preventDefault(); alEnviarAlta()">
     @if (creando(); as fila) {
-      <h2 id="titulo-alta" class="text-base font-bold text-text-dark">
-        {{ vinculable() ? '¿Es la misma paciente?' : 'Crear la ficha de ' + fila.pacientePortal.nombre }}
-      </h2>
-      <div class="crm-meta crm-meta-sm mt-2">
+      <div class="crm-meta crm-meta-sm">
         @if (fila.pacientePortal.pac; as pac) { <span class="crm-meta-clave">{{ pac }}</span> }
         @if (fila.pacientePortal.ci; as ci) { <span class="crm-meta-clave">CI {{ ci }}</span> }
       </div>
@@ -371,7 +360,7 @@
         </div>
       }
     }
-    <div class="mt-6 flex justify-end gap-3">
+    <div class="mt-5 flex flex-wrap justify-end gap-2">
       @if (vinculable()) {
         <app-button variant="ghost" [disabled]="vinculando()" (clicked)="noEsLaMisma()">No, es otra persona</app-button>
         <app-button type="submit" icon="check" [loading]="vinculando()">Sí, vincular</app-button>
@@ -386,5 +375,6 @@
         </app-button>
       }
     </div>
-  </form>
+   </form>
+  </app-modal>
 </ng-template>

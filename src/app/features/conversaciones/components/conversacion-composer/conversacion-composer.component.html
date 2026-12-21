@@ -338,27 +338,13 @@
 <ng-template #modalConfirmarMedia>
   @let lista = adjuntosListos();
   @let soloImagenes = soloImagenesListas();
-  <div class="pointer-events-auto w-full max-w-md bg-white rounded-2xl shadow-lifted overflow-hidden border border-border animate-modal-pop flex flex-col max-h-[90dvh]">
-    <!-- Cabecera -->
-    <div class="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <app-icon [name]="soloImagenes ? 'image' : 'file-text'" [size]="18" class="text-primary shrink-0" />
-        <div class="min-w-0">
-          <h3 class="text-sm font-bold text-text-dark">Confirmar envío</h3>
-          <p class="text-xs text-text-muted">
-            @if (lista.length === 1) {
-              Verifica {{ soloImagenes ? 'la imagen' : 'el archivo' }} antes de enviarlo
-            } @else {
-              Verifica {{ cuantosAdjuntos() }}: cada uno sale como un mensaje, en este orden
-            }
-          </p>
-        </div>
-      </div>
-      <app-button variant="ghost" size="xs" [circle]="true" icon="x" ariaLabel="Cerrar" (clicked)="cerrarConfirmarMedia()" />
-    </div>
-
-    <!-- Cuerpo con vista previa: desplaza si son muchos; cabecera y pie quedan fijos -->
-    <div class="p-5 space-y-4 overflow-y-auto min-h-0">
+  <app-modal
+    titulo="Confirmar envío"
+    [subtitulo]="lista.length === 1 ? 'Verifica ' + (soloImagenes ? 'la imagen' : 'el archivo') + ' antes de enviarlo' : 'Verifica ' + cuantosAdjuntos() + ': cada uno sale como un mensaje, en este orden'"
+    [icono]="soloImagenes ? 'image' : 'file-text'"
+    (cerrar)="cerrarConfirmarMedia()">
+    <!-- Vista previa: el cuerpo del modal desplaza si son muchos; cabecera y pie quedan fijos -->
+    <div class="space-y-4">
       <!-- Destinatario: sin caja, una línea de datos -->
       <p class="crm-meta">
         <span class="font-semibold text-text-dark">Para
@@ -415,12 +401,10 @@
       }
     </div>
 
-    <!-- Pie con acciones -->
-    <div class="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-border shrink-0">
-      <app-button variant="ghost" size="sm" (clicked)="cerrarConfirmarMedia()">Seguir editando</app-button>
+    <div pie>
+      <app-button variant="ghost" (clicked)="cerrarConfirmarMedia()">Seguir editando</app-button>
       <app-button
         variant="primary"
-        size="sm"
         icon="send"
         [loading]="state.enviando()"
         [disabled]="!lista.length"
@@ -428,5 +412,5 @@
         @if (lista.length === 1) { {{ soloImagenes ? 'Enviar imagen' : 'Enviar archivo' }} } @else { Enviar {{ cuantosAdjuntos() }} }
       </app-button>
     </div>
-  </div>
+  </app-modal>
 </ng-template>

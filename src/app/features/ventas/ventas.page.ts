@@ -37,6 +37,7 @@ import { FilterChipComponent } from '../../shared/components/filter-chip/filter-
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
+import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { PaginatorComponent } from '../../shared/components/paginator/paginator.component';
 import { SelectComponent } from '../../shared/components/select/select.component';
@@ -214,6 +215,7 @@ function calcularRangoFechas(
     KpiCardComponent,
     IconComponent,
     InputComponent,
+    ModalComponent,
     ButtonComponent,
     DrawerComponent,
     FilterChipComponent,

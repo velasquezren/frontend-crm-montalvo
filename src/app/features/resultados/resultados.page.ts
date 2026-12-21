@@ -1,4 +1,3 @@
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, linkedSignal, signal, TemplateRef, untracked, viewChild, ViewContainerRef } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { OverlayRef } from '@angular/cdk/overlay';
@@ -16,6 +15,7 @@ import { ErrorCargaComponent } from '../../shared/components/error-carga/error-c
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
+import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { PaginatorComponent } from '../../shared/components/paginator/paginator.component';
 import { TableComponent } from '../../shared/components/table/table.component';
@@ -61,7 +61,6 @@ import { AuthService } from '../../core/auth/auth.service';
   selector: 'app-resultados-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CdkTrapFocus,
     BadgeComponent,
     ButtonComponent,
     EmptyStateComponent,
@@ -71,6 +70,7 @@ import { AuthService } from '../../core/auth/auth.service';
     InfoHintComponent,
     InputComponent,
     LoadingSkeletonComponent,
+    ModalComponent,
     NombreClientePipe,
     PageHeaderComponent,
     PaginatorComponent,

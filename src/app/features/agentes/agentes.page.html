@@ -341,35 +341,19 @@
 <!-- Modal: Confirmar Desactivación -->
 <ng-template #modalBaja>
   @if (agenteABaja(); as ag) {
-    <div
-      class="bg-white w-full max-w-md rounded-2xl shadow-lifted p-6 sm:p-8 animate-modal-pop pointer-events-auto"
-      role="alertdialog" cdkTrapFocus [cdkTrapFocusAutoCapture]="true"
-      aria-modal="true"
-      aria-labelledby="titulo-baja"
-      (click)="$event.stopPropagation()">
-
-      <div class="flex flex-col items-center text-center">
-        <div class="w-14 h-14 rounded-2xl bg-critical-bg flex items-center justify-center mb-5">
-          <app-icon name="alert-circle" [size]="24" class="text-critical" />
-        </div>
-
-        <h2 id="titulo-baja" class="text-lg font-bold text-text-dark">
-          ¿Desactivar a {{ ag.nombre }}?
-        </h2>
-        <p class="text-sm text-text-muted mt-2">
-          No podrá volver a iniciar sesión, pero <strong class="text-text-dark">sus ventas y
-          comisiones se conservan</strong>: la cuenta se desactiva, nunca se borra.
-          Puedes reactivarla cuando quieras.
-        </p>
-
-        <div class="flex flex-col-reverse sm:flex-row gap-3 mt-7 w-full sm:justify-center">
-          <app-button variant="secondary" (clicked)="cancelarBaja()">Cancelar</app-button>
-          <app-button [loading]="dandoDeBaja()" (clicked)="ejecutarBaja()">
-            {{ dandoDeBaja() ? 'Desactivando…' : 'Sí, desactivar' }}
-          </app-button>
-        </div>
+    <app-modal [titulo]="'¿Desactivar a ' + ag.nombre + '?'" icono="alert-circle" [critico]="true" (cerrar)="cancelarBaja()">
+      <p class="text-sm text-text-muted leading-relaxed">
+        No podrá volver a iniciar sesión, pero <strong class="text-text-dark">sus ventas y
+        comisiones se conservan</strong>: la cuenta se desactiva, nunca se borra.
+        Puedes reactivarla cuando quieras.
+      </p>
+      <div pie>
+        <app-button variant="ghost" [disabled]="dandoDeBaja()" (clicked)="cancelarBaja()">Cancelar</app-button>
+        <app-button variant="critical" [loading]="dandoDeBaja()" (clicked)="ejecutarBaja()">
+          {{ dandoDeBaja() ? 'Desactivando…' : 'Desactivar' }}
+        </app-button>
       </div>
-    </div>
+    </app-modal>
   }
 </ng-template>
 

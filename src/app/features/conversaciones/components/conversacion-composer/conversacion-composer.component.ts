@@ -18,6 +18,7 @@ import { OverlayRef } from '@angular/cdk/overlay';
 
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { ModalComponent } from '../../../../shared/components/modal/modal.component';
 import { InputComponent } from '../../../../shared/components/input/input.component';
 import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 import { ToastService } from '../../../../core/toast/toast.service';
@@ -126,6 +127,7 @@ export function esEnlaceInternoDelPortal(texto: string): boolean {
 @Component({
   selector: 'app-conversacion-composer',
   imports: [
+    ModalComponent,
     CuposMedicoComponent,
     DrawerComponent,
     EnvioPlantillaComponent,

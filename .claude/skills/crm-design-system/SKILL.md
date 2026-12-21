@@ -223,6 +223,7 @@ que el contenido real, la página salta al cargar (CLS) y se siente barata. Ver
 | Badge | `<app-badge>` | `variant` (success/info/neutral/critical/gold — gold solo para la categoría Gold), `icon` |
 | Card | `<app-card>` | `padding` (sm/md/lg), `hoverable` |
 | Drawer | `<app-drawer>` | `ancho` (sm/md/lg/xl/ancho), `alto` (pantalla/contenido), `titulo`, `subtitulo`, `icono`, `etiqueta` · `(cerrar)` · slots `[cabecera]` (fila del título) y `[subcabecera]` (bloque a todo el ancho) — **el único cajón lateral**; se abre con `DialogService.abrirCajon()` |
+| Modal | `<app-modal>` | `titulo` (requerido), `subtitulo`, `icono`, `critico`, `ancho` (sm/md/lg) · `(cerrar)` · slot `[pie]` para los botones (derecha). El marco único de toda ventana emergente centrada; se abre con `DialogService.openTemplate()`. **Ninguna vista arma el marco a mano** (`animate-modal-pop` + relleno propio): había trece distintos |
 | Confirmación | `<app-confirmacion>` | `titulo`, `mensaje`, `accion`, `cancelar`, `peligrosa` · `(resuelta)`. No se escribe en una plantilla: se abre con `DialogService.confirmar()`, que recibe esos mismos campos y devuelve `Promise<boolean>`. Sustituye a `window.confirm` |
 | KpiCard | `<app-kpi-card>` | `label`, `valor` (requeridos; número → lo formatea el átomo), `icon`, `tono` (primary/secondary/neutral/critical), `tonoValor`, `destacado`, `compacto`, `pie`, `pieIcono` + contenido proyectado |
 | Avatar | `<app-avatar>` | `initials` (requerido), `size`, `variant` (light/solid), `imageUrl`, `nombre` |

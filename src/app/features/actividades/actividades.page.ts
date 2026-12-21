@@ -45,6 +45,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 import { KpiCardComponent } from '../../shared/components/kpi-card/kpi-card.component';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
+import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { PaginatorComponent } from '../../shared/components/paginator/paginator.component';
 import { SelectComponent } from '../../shared/components/select/select.component';
@@ -100,6 +101,7 @@ const TIPOS: readonly TipoActividad[] = ['LLAMADA', 'REUNION', 'TAREA', 'RECORDA
     FilterChipComponent,
     IconComponent,
     InputComponent,
+    ModalComponent,
     KpiCardComponent,
     LoadingSkeletonComponent,
     PageHeaderComponent,

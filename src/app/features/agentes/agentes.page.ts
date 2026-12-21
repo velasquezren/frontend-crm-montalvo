@@ -1,4 +1,3 @@
-import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { LineasWhatsappService } from '../lineas-whatsapp/lineas-whatsapp.service';
 import { LineaWhatsapp, silencioParaGuardar } from '../lineas-whatsapp/linea-whatsapp.model';
 import { SelectorLineasComponent } from '../lineas-whatsapp/selector-lineas.component';
@@ -22,6 +21,7 @@ import { ErrorCargaComponent } from '../../shared/components/error-carga/error-c
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { InputComponent } from '../../shared/components/input/input.component';
+import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { ToastService } from '../../core/toast/toast.service';
 import { IconName } from '../../shared/components/icon/icon.component';
 import { cubreRol, esRolOperativo, RANGO_ROL, ROL_LABEL } from '../../core/auth/roles';
@@ -46,7 +46,7 @@ export type FiltroRolAgentes = 'TODOS' | RolUsuario;
 @Component({
   selector: 'app-agentes-page',
   imports: [
-    CdkTrapFocus,
+    ModalComponent,
     LoadingSkeletonComponent,
     KpiCardComponent,
     PageHeaderComponent,
