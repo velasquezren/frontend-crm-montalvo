@@ -25,6 +25,7 @@ import { DialogService } from '../../../shared/components/dialog/dialog.service'
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { InfoHintComponent } from '../../../shared/components/info-hint/info-hint.component';
 import { InputComponent } from '../../../shared/components/input/input.component';
+import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { LoadingSkeletonComponent } from '../../../shared/components/loading-skeleton/loading-skeleton.component';
 import { SelectComponent } from '../../../shared/components/select/select.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
@@ -68,7 +69,7 @@ import {
     FilterChipComponent,
     IconComponent,
     InfoHintComponent,
-    InputComponent,
+    InputComponent, ModalComponent,
     LoadingSkeletonComponent,
     SelectComponent,
     TableComponent,

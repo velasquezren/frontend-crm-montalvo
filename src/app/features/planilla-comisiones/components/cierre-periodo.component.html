@@ -144,11 +144,8 @@
      cerró el mes. -->
 <ng-template #modalMotivo>
   @if (accionConMotivo(); as accion) {
-    <div class="pointer-events-auto w-full max-w-lg bg-background rounded-2xl shadow-lifted p-5 animate-modal-pop">
-      <h3 class="text-base font-bold text-text-dark">
-        {{ accion === 'RECHAZAR' ? 'Rechazar la revisión' : 'Reabrir el mes cerrado' }}
-      </h3>
-      <p class="text-xs text-text-muted mt-1">
+    <app-modal [titulo]="accion === 'RECHAZAR' ? 'Rechazar la revisión' : 'Reabrir el mes cerrado'" ancho="lg" (cerrar)="cerrarAccionConMotivo()">
+      <p class="text-xs text-text-muted leading-relaxed">
         {{
           accion === 'RECHAZAR'
             ? 'El mes vuelve a edición y se borran todas las aprobaciones, también las de quien ya había firmado.'
@@ -167,7 +164,7 @@
         </p>
       </div>
 
-      <div class="flex justify-end gap-2 mt-5">
+      <div pie>
         <app-button variant="ghost" (clicked)="cerrarAccionConMotivo()">Cancelar</app-button>
         <app-button
           variant="primary"
@@ -177,6 +174,6 @@
           {{ accion === 'RECHAZAR' ? 'Rechazar' : 'Reabrir' }}
         </app-button>
       </div>
-    </div>
+    </app-modal>
   }
 </ng-template>

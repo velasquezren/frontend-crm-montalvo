@@ -18,6 +18,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { DialogService } from '../../../shared/components/dialog/dialog.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { InputComponent } from '../../../shared/components/input/input.component';
+import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { PlanillaComisionesService } from '../planilla-comisiones.service';
 import { FechaClinicaPipe } from '../../../core/fechas/fecha-clinica.pipe';
 import {
@@ -49,7 +50,7 @@ import {
  */
 @Component({
   selector: 'app-cierre-periodo',
-  imports: [BadgeComponent, ButtonComponent, IconComponent, InputComponent, FechaClinicaPipe],
+  imports: [BadgeComponent, ButtonComponent, IconComponent, InputComponent, ModalComponent, FechaClinicaPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cierre-periodo.component.html',
   styleUrl: './cierre-periodo.component.css',

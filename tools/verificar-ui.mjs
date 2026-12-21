@@ -65,6 +65,9 @@ export function revisarPlantilla(texto, archivo = 'plantilla.html') {
         if (/(?:^|\s)(?:[\w-]+:)*uppercase(?:\s|$)/.test(clases)) {
           reportar('mayusculas', 'Títulos y etiquetas van en tipo oración, sin uppercase ni tracking: se leen mejor y más naturales.');
         }
+        if (/(?:^|\s)animate-modal-pop(?:\s|$)/.test(clases) && /(?:^|\s)pointer-events-auto(?:\s|$)/.test(clases) && !archivo.includes('shared/components/')) {
+          reportar('modal-a-mano', 'El marco de una ventana emergente es <app-modal> (o DialogService.confirmar()): no lo armes a mano.');
+        }
         if (TIPO_SUELTO.test(clases)) {
           reportar('tipo-suelto', 'text-[10px]/text-[11px] tienen nombre: usa text-3xs/text-2xs.');
         }

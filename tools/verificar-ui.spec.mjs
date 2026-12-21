@@ -135,3 +135,10 @@ test('títulos y etiquetas en tipo oración, sin mayúsculas forzadas', () => {
   assert.deepEqual(revisarCss('.t { text-transform: uppercase; }', 'x.component.css').map(p => p.regla), ['mayusculas']);
   assert.deepEqual(revisarCss('.t { text-transform: uppercase; }', 'constancia-resultados.page.css'), []);
 });
+
+test('una ventana emergente no se arma a mano', () => {
+  const marco = '<div class="pointer-events-auto w-full max-w-md bg-white rounded-2xl p-5 animate-modal-pop"></div>';
+  assert.deepEqual(revisarPlantilla(marco, 'src/app/features/x/x.page.html').map(p => p.regla), ['modal-a-mano']);
+  assert.deepEqual(revisarPlantilla(marco, 'src/app/shared/components/modal/modal.component.ts'), []);
+  assert.deepEqual(revisarPlantilla('<div class="absolute animate-modal-pop"></div>', 'src/app/features/x/x.page.html'), []);
+});

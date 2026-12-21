@@ -823,9 +823,8 @@
      despido, una renuncia o un clic equivocado. -->
 <ng-template #modalOcultar>
   @if (vendedoraAOcultar(); as v) {
-    <div class="pointer-events-auto w-full max-w-lg bg-background rounded-2xl shadow-lifted p-5 animate-modal-pop">
-      <h3 class="text-base font-bold text-text-dark">Dar de baja de los informes</h3>
-      <p class="text-xs text-text-muted mt-1">
+    <app-modal titulo="Dar de baja de los informes" ancho="lg" (cerrar)="cerrarOcultar()">
+      <p class="text-xs text-text-muted leading-relaxed">
         Para quien ya no trabaja en la clínica. Puedes reincorporarla cuando quieras.
       </p>
 
@@ -864,7 +863,7 @@
         </p>
       </div>
 
-      <div class="flex justify-end gap-2 mt-5">
+      <div pie>
         <app-button variant="ghost" (clicked)="cerrarOcultar()">Cancelar</app-button>
         <app-button
           variant="primary"
@@ -874,7 +873,7 @@
           Dar de baja
         </app-button>
       </div>
-    </div>
+    </app-modal>
   }
 </ng-template>
 
@@ -884,9 +883,8 @@
      venta trae su `vendedora_pk`. Marketing no tiene ninguna fila, así que sin
      esta alta manual no había forma de que el pote de jefatura les llegara. -->
 <ng-template #modalAlta>
-  <div class="pointer-events-auto w-full max-w-lg bg-background rounded-2xl shadow-lifted p-5 animate-modal-pop">
-    <h3 class="text-base font-bold text-text-dark">Añadir persona a la planilla</h3>
-    <p class="text-xs text-text-muted mt-1">
+  <app-modal titulo="Añadir persona a la planilla" ancho="lg" (cerrar)="cerrarAlta()">
+    <p class="text-xs text-text-muted leading-relaxed">
       Para quien cobra por planilla pero <strong>no vende</strong> — el equipo de marketing.
       Las vendedoras aparecen solas al importar el Excel.
     </p>
@@ -938,7 +936,7 @@
       </p>
     </div>
 
-    <div class="flex justify-end gap-2 mt-5">
+    <div pie>
       <app-button variant="ghost" (clicked)="cerrarAlta()">Cancelar</app-button>
       <app-button
         variant="primary"
@@ -948,5 +946,5 @@
         Añadir
       </app-button>
     </div>
-  </div>
+  </app-modal>
 </ng-template>

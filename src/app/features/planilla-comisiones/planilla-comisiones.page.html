@@ -1056,9 +1056,8 @@
      una persona y tiene que quedar por qué. -->
 <ng-template #modalExcluir>
   @if (ventaAExcluir(); as v) {
-    <div class="pointer-events-auto w-full max-w-lg bg-background rounded-2xl shadow-lifted p-5 animate-modal-pop">
-      <h3 class="text-base font-bold text-text-dark">Quitar del cálculo</h3>
-      <p class="text-xs text-text-muted mt-1">
+    <app-modal titulo="Quitar del cálculo" ancho="lg" (cerrar)="cerrarExcluir()">
+      <p class="text-xs text-text-muted leading-relaxed">
         Esta venta dejará de generar comisión en el periodo. Puedes devolverla
         cuando quieras.
       </p>
@@ -1082,7 +1081,7 @@
         </p>
       </div>
 
-      <div class="flex justify-end gap-2 mt-5">
+      <div pie>
         <app-button variant="ghost" (clicked)="cerrarExcluir()">Cancelar</app-button>
         <app-button
           variant="primary"
@@ -1092,6 +1091,6 @@
           Quitar comisión
         </app-button>
       </div>
-    </div>
+    </app-modal>
   }
 </ng-template>

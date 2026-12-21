@@ -33,6 +33,7 @@ import { FilterChipComponent } from '../../shared/components/filter-chip/filter-
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { InfoHintComponent } from '../../shared/components/info-hint/info-hint.component';
 import { InputComponent } from '../../shared/components/input/input.component';
+import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { KpiCardComponent } from '../../shared/components/kpi-card/kpi-card.component';
 import { LoadingSkeletonComponent } from '../../shared/components/loading-skeleton/loading-skeleton.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
@@ -123,7 +124,7 @@ interface DocumentoDescargable {
     FilterChipComponent,
     IconComponent,
     InfoHintComponent,
-    InputComponent,
+    InputComponent, ModalComponent,
     KpiCardComponent,
     LoadingSkeletonComponent,
     PageHeaderComponent,
