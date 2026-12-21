@@ -452,7 +452,7 @@ describe('F10 · rango visible del calendario de Actividades', () => {
     afterEach(() => vi.restoreAllMocks());
 
     it('con un título escrito, Escape pregunta antes de descartarlo', async () => {
-      const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
+      const pulsar = (cual: 'aceptar' | 'cancelar') => document.querySelector<HTMLButtonElement>(`app-confirmacion .confirmacion-${cual} button`)?.click();
       pagina['abrirCreacion']();
       await asentar();
       const campo = formulario()?.querySelector('input:not([type="search"]), textarea');
@@ -461,22 +461,24 @@ describe('F10 · rango visible del calendario de Actividades', () => {
 
       escape();
       await asentar();
-      expect(confirmar).toHaveBeenCalledOnce();
+      expect(document.querySelector('app-confirmacion')?.textContent).toContain('¿Descartar los cambios?');
+      pulsar('cancelar');
+      await asentar();
       expect(formulario()).not.toBeNull();
 
-      confirmar.mockReturnValue(true);
       escape();
+      await asentar();
+      pulsar('aceptar');
       await asentar();
       expect(formulario()).toBeNull();
     });
 
     it('sin escribir nada, Escape cierra sin preguntar', async () => {
-      const confirmar = vi.spyOn(window, 'confirm');
       pagina['abrirCreacion']();
       await asentar();
       escape();
       await asentar();
-      expect(confirmar).not.toHaveBeenCalled();
+      expect(document.querySelector('app-confirmacion')).toBeNull();
       expect(formulario()).toBeNull();
     });
   });

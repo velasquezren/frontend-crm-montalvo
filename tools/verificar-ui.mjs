@@ -254,6 +254,9 @@ export function verificarUi(raiz = RAIZ) {
        mudo (Analítica, 2026-11-23). */
     if (archivo.endsWith('.ts') && !archivo.endsWith('portapapeles.ts')) {
       readFileSync(archivo, 'utf8').split('\n').forEach((linea, i) => {
+        if (/\b(?:window\.)?(?:confirm|alert)\(/.test(linea) && /window\.(?:confirm|alert)\(|(?:^|[^.\w])(?:confirm|alert)\(/.test(linea) && !/^\s*(\*|\/\/)/.test(linea)) {
+          agregar(archivo, [{ linea: i + 1, regla: 'dialogo-nativo', mensaje: 'Nada de confirm()/alert() del navegador: usa DialogService.confirmar() o un toast.' }]);
+        }
         if (/navigator\.clipboard\b/.test(linea) && !/^\s*(\*|\/\/)/.test(linea)) {
           agregar(archivo, [{ linea: i + 1, regla: 'portapapeles-directo', mensaje: 'Usa copiarAlPortapapeles() de core/ui/portapapeles.ts y avisa si devuelve false.' }]);
         }

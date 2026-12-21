@@ -51,45 +51,64 @@ describe('DialogService · puedeCerrar', () => {
       document.querySelector(selector)?.dispatchEvent(new Event('input', { bubbles: true }));
 
     afterEach(() => vi.restoreAllMocks());
+    const pregunta = () => document.querySelector('app-confirmacion');
+    const pulsar = (cual: 'aceptar' | 'cancelar') => pregunta()?.querySelector<HTMLButtonElement>(`.confirmacion-${cual} button`)?.click();
+    const turno = async () => { await Promise.resolve(); await Promise.resolve(); };
 
     it('sin escribir nada, cierra sin preguntar', () => {
-      const confirmar = vi.spyOn(window, 'confirm');
       const { escape, abierto } = abrir(undefined, true);
       escape();
-      expect(confirmar).not.toHaveBeenCalled();
+      expect(pregunta()).toBeNull();
       expect(abierto()).toBe(false);
     });
 
-    it('con algo escrito pregunta; si no se confirma, sigue abierto', () => {
-      const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    it('con algo escrito pregunta con el diálogo del CRM, nunca con el del navegador; si no se confirma, sigue abierto', async () => {
+      const nativo = vi.spyOn(window, 'confirm');
       const { ref, onClose, escape, abierto } = abrir(undefined, true);
       escribir('.campo');
       escape();
-      expect(confirmar).toHaveBeenCalledOnce();
+      expect(pregunta()?.textContent).toContain('¿Descartar los cambios?');
+      expect(pregunta()?.querySelector('[role="alertdialog"]')).not.toBeNull();
+      pulsar('cancelar');
+      await turno();
+      expect(pregunta()).toBeNull();
       expect(onClose).not.toHaveBeenCalled();
       expect(abierto()).toBe(true);
 
-      confirmar.mockReturnValue(true);
       escape();
+      pulsar('aceptar');
+      await turno();
+      expect(onClose).toHaveBeenCalledOnce();
       expect(abierto()).toBe(false);
+      expect(nativo).not.toHaveBeenCalled();
+      ref.dispose();
+    });
+
+    it('Escape sobre la pregunta la cancela a ella y no cierra lo de debajo', async () => {
+      const { ref, escape, abierto } = abrir(undefined, true);
+      escribir('.campo');
+      escape();
+      expect(pregunta()).not.toBeNull();
+      escape();
+      await turno();
+      expect(pregunta()).toBeNull();
+      expect(abierto()).toBe(true);
       ref.dispose();
     });
 
     it('escribir en un buscador no cuenta como cambio', () => {
-      const confirmar = vi.spyOn(window, 'confirm');
       const { escape, abierto } = abrir(undefined, true);
       escribir('.buscador');
       escape();
-      expect(confirmar).not.toHaveBeenCalled();
+      expect(pregunta()).toBeNull();
       expect(abierto()).toBe(false);
     });
 
     it('sin la opción, escribir no cambia nada', () => {
-      const confirmar = vi.spyOn(window, 'confirm');
       const { escape, abierto } = abrir();
       escribir('.campo');
       escape();
-      expect(confirmar).not.toHaveBeenCalled();
+      expect(pregunta()).toBeNull();
       expect(abierto()).toBe(false);
     });
   });
@@ -135,5 +154,45 @@ describe('DialogService · cajón envuelto en un componente', () => {
     expect(document.querySelector('.crm-panel-cajon > app-drawer')).not.toBeNull();
     expect(document.querySelector(ENVOLTORIO_DE_CAJON)).toBeNull();
     ref.dispose();
+  });
+});
+
+/** La pregunta propia del CRM, que sustituye a `window.confirm`. */
+describe('DialogService · confirmar', () => {
+  afterEach(() => TestBed.resetTestingModule());
+  const pregunta = () => document.querySelector('app-confirmacion');
+  const boton = (cual: 'aceptar' | 'cancelar') => pregunta()?.querySelector<HTMLButtonElement>(`.confirmacion-${cual} button`);
+
+  it('muestra la pregunta con el botón en sus palabras y responde lo que se pulsa', async () => {
+    const dialog = TestBed.inject(DialogService);
+    const si = dialog.confirmar({ titulo: '¿Anular el pago?', mensaje: 'No se registra la venta.', accion: 'Anular pago', cancelar: 'Volver', peligrosa: true });
+    expect(pregunta()?.textContent).toContain('¿Anular el pago?');
+    expect(pregunta()?.textContent).toContain('No se registra la venta.');
+    expect(boton('aceptar')?.textContent).toContain('Anular pago');
+    expect(boton('cancelar')?.textContent).toContain('Volver');
+    boton('aceptar')?.click();
+    await expect(si).resolves.toBe(true);
+    expect(pregunta()).toBeNull();
+
+    const no = dialog.confirmar({ titulo: '¿Eliminar?', accion: 'Eliminar' });
+    boton('cancelar')?.click();
+    await expect(no).resolves.toBe(false);
+  });
+
+  it('Escape y el clic fuera responden que no, y el foco vuelve a donde estaba', async () => {
+    const origen = document.createElement('button');
+    document.body.appendChild(origen);
+    origen.focus();
+    const dialog = TestBed.inject(DialogService);
+
+    const porEscape = dialog.confirmar({ titulo: '¿Eliminar?', accion: 'Eliminar' });
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await expect(porEscape).resolves.toBe(false);
+    expect(document.activeElement).toBe(origen);
+
+    const porFondo = dialog.confirmar({ titulo: '¿Eliminar?', accion: 'Eliminar' });
+    document.querySelector<HTMLElement>('.cdk-overlay-backdrop')?.click();
+    await expect(porFondo).resolves.toBe(false);
+    origen.remove();
   });
 });

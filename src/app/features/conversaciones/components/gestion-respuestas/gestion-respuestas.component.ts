@@ -6,6 +6,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 import { InputComponent } from '../../../../shared/components/input/input.component';
 import { ConversacionesService } from '../../conversaciones.service';
 import { ConversacionesStateService } from '../../services/conversaciones-state.service';
+import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 
 /**
  * «Mis respuestas rápidas»: crear, editar y borrar los textos personales que
@@ -32,6 +33,7 @@ import { ConversacionesStateService } from '../../services/conversaciones-state.
 })
 export class GestionRespuestasComponent {
   private readonly state = inject(ConversacionesStateService);
+  private readonly dialog = inject(DialogService);
   private readonly conversacionesService = inject(ConversacionesService);
   private readonly toast = inject(ToastService);
 
@@ -89,7 +91,13 @@ export class GestionRespuestasComponent {
   }
 
   protected async eliminarPlantillaAgente(id: string, titulo: string): Promise<void> {
-    if (!window.confirm(`¿Eliminar la respuesta rápida «${titulo}»? No se puede deshacer.`)) return;
+    const seguro = await this.dialog.confirmar({
+      titulo: '¿Eliminar la respuesta rápida?',
+      mensaje: `«${titulo}» se borra y no se puede deshacer.`,
+      accion: 'Eliminar respuesta',
+      peligrosa: true,
+    });
+    if (!seguro) return;
     try {
       await this.conversacionesService.eliminarPlantillaAgente(id);
       this.toast.success('Respuesta rápida eliminada.');

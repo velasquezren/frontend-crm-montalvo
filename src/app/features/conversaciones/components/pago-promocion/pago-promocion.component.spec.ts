@@ -76,13 +76,17 @@ describe('bloque de pago de una promoción en el chat', () => {
   });
 
   it('anular pregunta antes; sin confirmar, no hace nada', async () => {
-    const confirmar = vi.spyOn(window, 'confirm').mockReturnValue(false);
     const { el } = await montar(BASE);
+    const pulsar = (cual: 'aceptar' | 'cancelar') => document.querySelector<HTMLButtonElement>(`app-confirmacion .confirmacion-${cual} button`)!.click();
+    const turno = async () => { await Promise.resolve(); await Promise.resolve(); };
     boton(el, 'Anular el pago')!.click();
-    expect(confirmar).toHaveBeenCalled();
+    expect(document.querySelector('app-confirmacion')?.textContent).toContain('¿Anular el pago?');
+    pulsar('cancelar');
+    await turno();
     expect(accionPago).not.toHaveBeenCalled();
-    confirmar.mockReturnValue(true);
     boton(el, 'Anular el pago')!.click();
+    pulsar('aceptar');
+    await turno();
     expect(accionPago).toHaveBeenCalledWith('pago-1', 'anular');
   });
 

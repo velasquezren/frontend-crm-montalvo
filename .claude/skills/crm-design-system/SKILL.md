@@ -114,6 +114,18 @@ el mismo verde: `<app-badge variant="info">` ya pinta su texto así. El gris
 tampoco en un *placeholder*. `verificar-ui` rechaza `text-secondary`, `text-info`
 y `text-text-muted/N` en etiquetas de texto.
 
+## Confirmar antes de lo que no se deshace
+
+Borrar, anular o descartar cambios se pregunta con `DialogService.confirmar()`
+(`shared/components/dialog/confirmacion.component.ts`), nunca con
+`window.confirm`: el cuadro del navegador enseña la URL y «Aceptar/Cancelar» y
+no dice qué va a pasar. El título es la pregunta corta («¿Anular el pago?»), el
+mensaje dice la consecuencia y el botón nombra la acción («Anular pago»);
+`peligrosa: true` lo pinta en tono crítico. El foco entra en «Cancelar»;
+Escape y el clic fuera cancelan. Cerrar con cambios sin guardar usa la misma
+pregunta para todos (`CONFIRMAR_DESCARTE`). `verificar-ui` rechaza
+`confirm()`/`alert()`.
+
 ## Capas (z-index)
 
 Una sola escala en `styles.css` (`--z-topbar`, `--z-sidebar`, `--z-panel-movil`,
@@ -211,6 +223,7 @@ que el contenido real, la página salta al cargar (CLS) y se siente barata. Ver
 | Badge | `<app-badge>` | `variant` (success/info/neutral/critical/gold — gold solo para la categoría Gold), `icon` |
 | Card | `<app-card>` | `padding` (sm/md/lg), `hoverable` |
 | Drawer | `<app-drawer>` | `ancho` (sm/md/lg/xl/ancho), `alto` (pantalla/contenido), `titulo`, `subtitulo`, `icono`, `etiqueta` · `(cerrar)` · slots `[cabecera]` (fila del título) y `[subcabecera]` (bloque a todo el ancho) — **el único cajón lateral**; se abre con `DialogService.abrirCajon()` |
+| Confirmación | `<app-confirmacion>` | `titulo`, `mensaje`, `accion`, `cancelar`, `peligrosa` · `(resuelta)`. No se escribe en una plantilla: se abre con `DialogService.confirmar()`, que recibe esos mismos campos y devuelve `Promise<boolean>`. Sustituye a `window.confirm` |
 | KpiCard | `<app-kpi-card>` | `label`, `valor` (requeridos; número → lo formatea el átomo), `icon`, `tono` (primary/secondary/neutral/critical), `tonoValor`, `destacado`, `compacto`, `pie`, `pieIcono` + contenido proyectado |
 | Avatar | `<app-avatar>` | `initials` (requerido), `size`, `variant` (light/solid), `imageUrl`, `nombre` |
 | Icon | `<app-icon>` | `name` (catálogo cerrado), `size`, `strokeWidth` |

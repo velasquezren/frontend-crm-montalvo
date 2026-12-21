@@ -1,6 +1,9 @@
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
-import { TemplatePortal } from '@angular/cdk/portal';
+import { ComponentPortal, TemplatePortal } from '@angular/cdk/portal';
+import { DOCUMENT } from '@angular/common';
 import { DestroyRef, inject, Injectable, TemplateRef, ViewContainerRef } from '@angular/core';
+
+import { ConfirmacionComponent, OpcionesConfirmacion } from './confirmacion.component';
 
 export interface DialogOptions {
   panelClass?: string | string[];
@@ -13,7 +16,7 @@ export interface DialogOptions {
    * abierto: un formulario con cambios sin guardar pide confirmación en vez de
    * perder lo escrito por un clic distraído.
    */
-  puedeCerrar?: () => boolean;
+  puedeCerrar?: () => boolean | Promise<boolean>;
   /**
    * Cajón de alta o edición: si ya se escribió o eligió algo dentro, cerrar con
    * Escape o con un clic fuera pide confirmación. Guardar y Cancelar no
@@ -26,7 +29,17 @@ export interface DialogOptions {
   confirmarDescarte?: boolean;
 }
 
-export const AVISO_DESCARTE = 'Hay cambios sin guardar. ¿Cerrar y descartarlos?';
+/** La pregunta al cerrar algo con cambios sin guardar. Una sola redacción para todo el CRM. */
+export const CONFIRMAR_DESCARTE: OpcionesConfirmacion = {
+  titulo: '¿Descartar los cambios?',
+  mensaje: 'Hay cambios sin guardar. Si cierras ahora, se pierden.',
+  accion: 'Descartar cambios',
+  cancelar: 'Seguir editando',
+  peligrosa: true,
+};
+
+const FONDO = ['fixed', 'inset-0', 'bg-black/50', 'z-(--z-dialogo-fondo)'];
+const PANEL_CENTRADO = ['fixed', 'inset-0', 'z-(--z-dialogo)', 'flex', 'items-center', 'justify-center', 'p-4', 'sm:p-6', 'pointer-events-none'];
 
 /**
  * Panel del cajón lateral: pega el contenido al borde derecho de la pantalla.
@@ -62,6 +75,58 @@ const PANEL_CAJON = ['crm-panel-cajon', 'fixed', 'inset-0', 'h-full', 'z-(--z-di
 })
 export class DialogService {
   private readonly overlay = inject(Overlay);
+  private readonly documento = inject(DOCUMENT);
+
+  /**
+   * Pregunta antes de una acción que no se deshace y devuelve la respuesta.
+   * Escape, el clic fuera y «Cancelar» responden `false`. Al cerrar, el foco
+   * vuelve al botón que la abrió. Nunca `window.confirm` (lo rechaza
+   * `verificar-ui`).
+   *
+   * ```ts
+   * if (!(await this.dialog.confirmar({ titulo: '¿Eliminar la respuesta?', accion: 'Eliminar', peligrosa: true }))) return;
+   * ```
+   */
+  confirmar(opciones: OpcionesConfirmacion): Promise<boolean> {
+    const activo = this.documento.activeElement;
+    const foco = activo instanceof HTMLElement ? activo : null;
+    const overlayRef = this.overlay.create(new OverlayConfig({
+      hasBackdrop: true,
+      backdropClass: FONDO,
+      panelClass: PANEL_CENTRADO,
+      scrollStrategy: this.overlay.scrollStrategies.block(),
+      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+    }));
+    const componente = overlayRef.attach(new ComponentPortal(ConfirmacionComponent));
+    componente.setInput('titulo', opciones.titulo);
+    componente.setInput('mensaje', opciones.mensaje);
+    componente.setInput('accion', opciones.accion);
+    if (opciones.cancelar) componente.setInput('cancelar', opciones.cancelar);
+    componente.setInput('peligrosa', opciones.peligrosa ?? false);
+    componente.changeDetectorRef.detectChanges();
+
+    return new Promise<boolean>(resolver => {
+      let resuelta = false;
+      const responder = (respuesta: boolean) => {
+        if (resuelta) return;
+        resuelta = true;
+        overlayRef.dispose();
+        foco?.focus();
+        resolver(respuesta);
+      };
+      componente.instance.resuelta.subscribe(responder);
+      overlayRef.backdropClick().subscribe(() => responder(false));
+      /* El CDK entrega las teclas solo al overlay de más arriba: Escape cierra
+         la pregunta y no el cajón que tiene debajo. */
+      overlayRef.keydownEvents().subscribe(evento => {
+        if (evento.key !== 'Escape') return;
+        evento.preventDefault();
+        responder(false);
+      });
+      /* Si la página que preguntó se va, la pregunta se va con ella y cuenta como «no». */
+      overlayRef.detachments().subscribe(() => responder(false));
+    });
+  }
 
   /**
    * Cajón lateral (`<app-drawer>`). Es `openTemplate` con el panel pegado a la
@@ -83,8 +148,8 @@ export class DialogService {
   ): OverlayRef {
     const config = new OverlayConfig({
       hasBackdrop: options.hasBackdrop ?? true,
-      backdropClass: options.backdropClass ?? ['fixed', 'inset-0', 'bg-black/50', 'z-(--z-dialogo-fondo)'],
-      panelClass: options.panelClass ?? ['fixed', 'inset-0', 'z-(--z-dialogo)', 'flex', 'items-center', 'justify-center', 'p-4', 'sm:p-6', 'pointer-events-none'],
+      backdropClass: options.backdropClass ?? FONDO,
+      panelClass: options.panelClass ?? PANEL_CENTRADO,
       scrollStrategy: this.overlay.scrollStrategies.block(),
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
     });
@@ -104,11 +169,30 @@ export class DialogService {
     }
 
     if (!options.disableClose) {
-      const cerrar = () => {
-        if (options.puedeCerrar && !options.puedeCerrar()) return;
-        if (hayCambios && !window.confirm(AVISO_DESCARTE)) return;
+      const finalizar = () => {
         options.onClose?.();
         overlayRef.dispose();
+      };
+      /* Una sola pregunta a la vez: un segundo Escape con ella abierta la
+         cancela (lo recibe ella), no abre otra. */
+      let preguntando = false;
+      const preguntar = (pregunta: Promise<boolean>, alAceptar: () => void) => {
+        preguntando = true;
+        void pregunta.then(si => {
+          preguntando = false;
+          if (si) alAceptar();
+        });
+      };
+      const descartar = () => {
+        if (hayCambios) preguntar(this.confirmar(CONFIRMAR_DESCARTE), finalizar);
+        else finalizar();
+      };
+      /* Sin nada que preguntar cierra en el acto, sin esperar un turno. */
+      const cerrar = () => {
+        if (preguntando) return;
+        const permiso = options.puedeCerrar ? options.puedeCerrar() : true;
+        if (permiso instanceof Promise) preguntar(permiso, descartar);
+        else if (permiso) descartar();
       };
 
       overlayRef.backdropClick().subscribe(cerrar);

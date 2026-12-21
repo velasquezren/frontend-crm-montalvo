@@ -34,6 +34,7 @@ import { ActivatedRoute } from '@angular/router';
 import { ImageViewerComponent } from '../../shared/components/image-viewer/image-viewer.component';
 import { AvisosLineasComponent } from '../lineas-whatsapp/avisos-lineas.component';
 import { valorOVacio } from '../../core/api/valor-o-vacio';
+import { DialogService } from '../../shared/components/dialog/dialog.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +56,7 @@ import { valorOVacio } from '../../core/api/valor-o-vacio';
 })
 export class PerfilPage {
   private readonly perfilService = inject(PerfilService);
+  private readonly dialog = inject(DialogService);
   private readonly authService = inject(AuthService);
   private readonly memoriaService = inject(MemoriaAgenteService);
   private readonly toast = inject(ToastService);
@@ -313,7 +315,13 @@ export class PerfilPage {
   }
 
   protected async eliminarRecursoMemoria(id: string, titulo: string): Promise<void> {
-    if (!window.confirm(`¿Eliminar «${titulo}» de tu memoria? El archivo se borra y no se puede deshacer.`)) return;
+    const seguro = await this.dialog.confirmar({
+      titulo: '¿Eliminar de tu memoria?',
+      mensaje: `«${titulo}» se borra y no se puede deshacer.`,
+      accion: 'Eliminar',
+      peligrosa: true,
+    });
+    if (!seguro) return;
     try {
       await this.memoriaService.eliminar(id);
       this.toast.success('Recurso eliminado. Espacio liberado.', 'Éxito');

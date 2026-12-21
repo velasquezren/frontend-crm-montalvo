@@ -17,6 +17,7 @@ import { FichaMedicoAgenda, requisitosWeb } from '../../agenda-medicos.model';
 import { AgendaMedicosService, CambiosPresentacion } from '../../agenda-medicos.service';
 import { Especialidad, FichaMedico } from '../../directorio.model';
 import { DirectorioService } from '../../directorio.service';
+import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 
 type Tarea = 'crear' | 'texto' | 'foto' | 'publicar';
 
@@ -55,6 +56,7 @@ export const LARGO_BIOGRAFIA = 3000;
 })
 export class AgendaPresentacionWebComponent {
   private readonly servicio = inject(AgendaMedicosService);
+  private readonly dialog = inject(DialogService);
   private readonly directorio = inject(DirectorioService);
   private readonly toast = inject(ToastService);
 
@@ -207,8 +209,14 @@ export class AgendaPresentacionWebComponent {
     return this.trabajar('foto', () => this.servicio.usarFotoDeAgenda(this.medicoId()), 'Foto de la agenda puesta en su ficha web.');
   }
 
-  protected quitarFoto(): Promise<void> {
-    if (!window.confirm('¿Quitar la foto de la ficha web? Los pacientes dejarán de verla.')) return Promise.resolve();
+  protected async quitarFoto(): Promise<void> {
+    const seguro = await this.dialog.confirmar({
+      titulo: '¿Quitar la foto de la ficha web?',
+      mensaje: 'Los pacientes dejarán de verla en la web.',
+      accion: 'Quitar foto',
+      peligrosa: true,
+    });
+    if (!seguro) return;
     return this.trabajar('foto', () => this.servicio.quitarFoto(this.medicoId()), 'Foto quitada.');
   }
 

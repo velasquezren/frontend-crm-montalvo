@@ -9,6 +9,7 @@ import { primerNombre } from '../../atencion-humana';
 import { ICONO_VERIFICACION, RESULTADO_LECTURA } from '../../asistente-chat';
 import { ESTADO_PAGO, PagoDelChat, PromocionDelChat, VARIANTE_PAGO } from '../../pago-promocion';
 import { ConversacionesStateService } from '../../services/conversaciones-state.service';
+import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 
 /**
  * El pago de una promoción en el chat: cuánto, de qué promoción y en qué está. Con
@@ -27,6 +28,7 @@ import { ConversacionesStateService } from '../../services/conversaciones-state.
 })
 export class PagoPromocionComponent {
   protected readonly state = inject(ConversacionesStateService);
+  private readonly dialog = inject(DialogService);
 
   readonly conversacionId = input<string | null>(null);
   readonly pago = input<PagoDelChat | null>(null);
@@ -81,11 +83,17 @@ export class PagoPromocionComponent {
   }
 
   /** Anular cierra sin venta y no se deshace: se pregunta antes. */
-  protected anular(): void {
+  protected async anular(): Promise<void> {
     if (!this.puedeConfirmar()) return;
     const p = this.pago();
-    if (p && window.confirm(`¿Anular el pago de «${p.promocion.titulo}»? No registra venta y no se le avisa a la paciente.`)) {
-      void this.state.accionPago(p.id, 'anular');
-    }
+    if (!p) return;
+    const seguro = await this.dialog.confirmar({
+      titulo: '¿Anular el pago?',
+      mensaje: `«${p.promocion.titulo}»: no se registra la venta y no se le avisa a la paciente.`,
+      accion: 'Anular pago',
+      cancelar: 'Volver',
+      peligrosa: true,
+    });
+    if (seguro) void this.state.accionPago(p.id, 'anular');
   }
 }

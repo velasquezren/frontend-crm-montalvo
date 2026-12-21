@@ -620,9 +620,12 @@ export class ActividadesPage {
   }
 
   protected async eliminar(actividad: Actividad): Promise<void> {
-    const seguro = window.confirm(
-      `¿Deseas eliminar la actividad "${actividad.titulo}"? Esta acción no se puede deshacer.`,
-    );
+    const seguro = await this.dialogService.confirmar({
+      titulo: '¿Eliminar la actividad?',
+      mensaje: `«${actividad.titulo}» se borra y no se puede deshacer.`,
+      accion: 'Eliminar actividad',
+      peligrosa: true,
+    });
     if (!seguro) return;
 
     try {
