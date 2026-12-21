@@ -9,7 +9,6 @@ import { LoadingSkeletonComponent } from '../../../shared/components/loading-ske
 import { MonedaPipe } from '../../../shared/pipes/moneda.pipe';
 import { GrupoPlanes, VentaImportada } from '../planilla.model';
 import { FechaClinicaPipe } from '../../../core/fechas/fecha-clinica.pipe';
-import { AyudaDirective } from '../../../shared/directives/ayuda.directive';
 
 /**
  * Componente para auditar y decidir qué planes y paquetes comisionan en el mes.
@@ -26,7 +25,6 @@ import { AyudaDirective } from '../../../shared/directives/ayuda.directive';
 @Component({
   selector: 'app-seleccion-planes',
   imports: [
-    AyudaDirective,
     MonedaPipe,
     BadgeComponent,
     EmptyStateComponent,

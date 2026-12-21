@@ -31,6 +31,12 @@
         <strong>automático</strong>, <strong>comisiona</strong> y <strong>no comisiona</strong>. Se
         aplica al volver a calcular.
       </p>
+      <!-- Por qué los planes no responden, a la vista y no en una ayuda de ratón. -->
+      @if (!esSuperAdmin()) {
+        <p class="text-xs text-text-muted mt-1" role="note">Solo lectura: solo SUPER_ADMIN puede forzar un plan.</p>
+      } @else if (!editable()) {
+        <p class="text-xs text-text-muted mt-1" role="note">Solo lectura: el periodo ya no admite cambios.</p>
+      }
     </div>
   </div>
 
@@ -106,7 +112,6 @@
                   class="fila-plan"
                   [class.fila-plan-elegida]="grupo.elegidos?.has(plan.id)"
                   [disabled]="!esSuperAdmin() || !editable()"
-                  [appAyuda]="!esSuperAdmin() ? 'Solo SUPER_ADMIN puede forzar un plan' : (!editable() ? 'El periodo ya no admite cambios' : '')"
                   (click)="planAlternado.emit(plan)">
                   <span class="flex items-center gap-2 min-w-0">
                     <span class="orden-plan" [class.orden-plan-elegido]="grupo.elegidos?.has(plan.id)">

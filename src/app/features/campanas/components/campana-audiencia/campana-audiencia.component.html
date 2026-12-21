@@ -34,13 +34,19 @@
     </div>
     <!-- Junto a lo que define la audiencia: se lanza a ESTAS pacientes. -->
     @if (puedeLanzar()) {
-      <app-button
-        icon="send"
-        [disabled]="!!motivoSinCampana()"
-        [appAyuda]="motivoSinCampana() ?? 'Lanzar una campaña de Marketing a estas ' + resumen().elegibles + ' pacientes'"
-        (clicked)="abrirNuevaCampana()">
-        Crear campaña
-      </app-button>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <app-button
+          icon="send"
+          [disabled]="!!motivoSinCampana()"
+          [appAyuda]="motivoSinCampana() ? null : 'Lanzar una campaña de Marketing a estas ' + resumen().elegibles + ' pacientes'"
+          (clicked)="abrirNuevaCampana()">
+          Crear campaña
+        </app-button>
+        <!-- Por qué está apagado, a la vista: en el teléfono no hay ayuda al pasar el ratón. -->
+        @if (motivoSinCampana(); as motivo) {
+          <span class="text-xs text-text-muted" role="status">{{ motivo }}</span>
+        }
+      </div>
     }
   </div>
 </div>

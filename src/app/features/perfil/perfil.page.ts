@@ -272,7 +272,7 @@ export class PerfilPage {
     const atajo = this.atajoNuevoMemoria().trim();
 
     if (!titulo) {
-      this.toast.error('Ingresa un título para la nota o recurso', 'Campo requerido');
+      this.toast.error('Ingresa un título para la nota o recurso.', 'Campo requerido');
       return;
     }
 
@@ -284,7 +284,7 @@ export class PerfilPage {
         atajo: atajo || undefined,
       });
 
-      this.toast.success('Nota guardada en tu Memoria Personal', 'Éxito');
+      this.toast.success('Nota guardada en tu Memoria Personal.', 'Éxito');
       this.tituloNuevoMemoria.set('');
       this.contenidoNuevoMemoria.set('');
       this.atajoNuevoMemoria.set('');
@@ -335,7 +335,7 @@ export class PerfilPage {
   }
 
   protected async copiarTexto(texto: string): Promise<void> {
-    if (await copiarAlPortapapeles(texto)) this.toast.success('Copiado al portapapeles', 'Memoria Personal');
+    if (await copiarAlPortapapeles(texto)) this.toast.success('Copiado al portapapeles.', 'Memoria Personal');
     else this.toast.error('No se pudo copiar; selecciónalo y cópialo a mano.', 'Memoria Personal');
   }
 }

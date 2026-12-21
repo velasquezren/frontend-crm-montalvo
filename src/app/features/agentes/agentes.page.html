@@ -115,15 +115,11 @@
                     [ariaLabel]="'Editar ' + agente.nombre"
                     (clicked)="abrirEdicion(agente, modalEditar)" />
 
-                  @if (agente.activo) {
-                    <app-button
-                      variant="critical"
-                      size="sm"
-                      [disabled]="agente.id === usuarioActual()?.id"
-                      [appAyuda]="agente.id === usuarioActual()?.id
-                        ? 'No puedes desactivar tu propia cuenta'
-                        : 'Desactivar cuenta'"
-                      (clicked)="confirmarBaja(agente, modalBaja)">
+                  @if (agente.id === usuarioActual()?.id) {
+                    <!-- La propia cuenta no se desactiva: se dice, en vez de un botón apagado sin motivo. -->
+                    <span class="text-xs text-text-muted whitespace-nowrap">Tu cuenta</span>
+                  } @else if (agente.activo) {
+                    <app-button variant="critical" size="sm" (clicked)="confirmarBaja(agente, modalBaja)">
                       Desactivar
                     </app-button>
                   } @else {

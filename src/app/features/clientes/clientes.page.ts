@@ -384,7 +384,7 @@ export class ClientesPage {
     const sinNumero = !this.esCreacion() && !this.clienteSeleccionado()?.telefono;
     const tecleado = this.editTelefono().trim();
     if (!nombre || (!tecleado && !sinNumero)) {
-      this.toast.error('Nombre y teléfono son requeridos', 'Ficha Cliente');
+      this.toast.error('Nombre y teléfono son requeridos.', 'Ficha Cliente');
       return;
     }
     const telefono = tecleado ? this.telefonoAGuardar() : null;
@@ -417,7 +417,7 @@ export class ClientesPage {
           fechaNacimiento: ficha.fechaNacimiento ?? undefined,
           agenteId: this.editAgenteId() || undefined,
         });
-        this.toast.success('Cliente o prospecto creado exitosamente', 'Guardado');
+        this.toast.success('Cliente o prospecto creado exitosamente.', 'Guardado');
       } else {
         const cliente = this.clienteSeleccionado();
         if (!cliente) return;
@@ -426,7 +426,7 @@ export class ClientesPage {
           ...(telefono ? { telefono } : {}),
           agenteId: this.editAgenteId() || null,
         });
-        this.toast.success('Ficha de cliente actualizada', 'Guardado');
+        this.toast.success('Ficha de cliente actualizada.', 'Guardado');
       }
 
       this.cerrarEdicion();
