@@ -38,7 +38,7 @@
         <app-button
           size="sm" icon="check-circle"
           ariaLabel="Marcar atendida: sale de «Por atender» y vuelven las respuestas automáticas"
-          title="Cuando ya la atendiste: sale de «Por atender» y vuelven las respuestas automáticas"
+          appAyuda="Cuando ya la atendiste: sale de «Por atender» y vuelven las respuestas automáticas"
           [loading]="state.cambiandoAtencion() === 'listo'"
           [disabled]="!!state.cambiandoAtencion()"
           (clicked)="state.cambiarAtencion('listo')">Marcar atendida</app-button>
@@ -98,7 +98,7 @@
           @if (a.estado === 'ESPERANDO') {
             <app-button
               variant="ghost" size="sm" icon="user"
-              title="Avisa a las demás que la atiendes tú, antes de escribirle"
+              appAyuda="Avisa a las demás que la atiendes tú, antes de escribirle"
               [loading]="state.cambiandoAtencion() === 'tomar'"
               [disabled]="!!state.cambiandoAtencion()"
               (clicked)="state.cambiarAtencion('tomar')">La atiendo yo</app-button>

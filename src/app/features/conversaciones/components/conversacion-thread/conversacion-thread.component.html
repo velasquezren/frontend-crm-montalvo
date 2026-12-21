@@ -12,7 +12,7 @@
             {{ chat.cliente | nombreCliente }}
           </p>
           @if (chat.medico) {
-            <app-badge variant="info" icon="briefcase" class="shrink-0" [title]="'Médico de la clínica (' + chat.medico + '): el asistente le contesta su agenda. No es una paciente.'">Médico</app-badge>
+            <app-badge variant="info" icon="briefcase" class="shrink-0" [appAyuda]="'Médico de la clínica (' + chat.medico + '): el asistente le contesta su agenda. No es una paciente.'">Médico</app-badge>
           }
           <!-- La línea va al lado del nombre, no debajo: debajo quedaba en teal
                y con su propio teléfono, así que competía con la identidad de la
@@ -39,7 +39,7 @@
           } @else {
             <!-- Escribió con su nombre de usuario de WhatsApp sin dar su número:
                  el chat funciona igual; lo que no hay es a qué número llamar. -->
-            <span class="text-2xs sm:text-xs text-text-muted leading-tight truncate" title="Escribió con su nombre de usuario de WhatsApp: el chat funciona, pero no compartió su número">Usuario de WhatsApp · sin número</span>
+            <span class="text-2xs sm:text-xs text-text-muted leading-tight truncate" appAyuda="Escribió con su nombre de usuario de WhatsApp: el chat funciona, pero no compartió su número">Usuario de WhatsApp · sin número</span>
           }
           @if (chat.cliente.pac) {
             <span class="text-text-muted/40" aria-hidden="true">·</span>
@@ -113,7 +113,7 @@
           target="_blank"
           rel="noopener"
           class="accion-wa"
-          title="Abrir esta conversación en WhatsApp Web (fuera del CRM)"
+          appAyuda="Abrir esta conversación en WhatsApp Web (fuera del CRM)"
           aria-label="Abrir esta conversación en mi WhatsApp Web">
           <app-icon name="message-circle" [size]="15" />
           <span class="accion-wa__texto"><span>WhatsApp Web</span></span>
@@ -136,7 +136,7 @@
         <app-button
           variant="ghost" size="sm" icon="check-circle"
           ariaLabel="Cerrar conversación"
-          title="Cerrar: sale de las pestañas de trabajo. Se reabre sola si la paciente escribe."
+          appAyuda="Cerrar: sale de las pestañas de trabajo. Se reabre sola si la paciente escribe."
           [loading]="state.cambiandoEstado()"
           (clicked)="state.cambiarEstado(true)">
           <span class="hidden sm:inline">Cerrar</span>
@@ -448,12 +448,12 @@
 
               <span class="bubble-time">
                 @if (item.mensaje.asistente) {
-                  <span class="marca-automatico" title="Lo escribió el asistente de IA, no una persona">
+                  <span class="marca-automatico" appAyuda="Lo escribió el asistente de IA, no una persona">
                     <app-icon name="bot" [size]="10" />
                     Asistente
                   </span>
                 } @else if (item.mensaje.automatico) {
-                  <span class="marca-automatico" title="Lo envió el CRM solo (menú, respuesta automática o fuera de horario), no una persona">
+                  <span class="marca-automatico" appAyuda="Lo envió el CRM solo (menú, respuesta automática o fuera de horario), no una persona">
                     <app-icon name="clock" [size]="10" />
                     Automático
                   </span>
@@ -462,13 +462,13 @@
                 @if (item.mensaje.direccion === 'SALIENTE') {
                   @if (item.mensaje.envioLocal === 'ENVIANDO') {
                     <span class="inline-flex items-center gap-0.5 ml-1 text-text-muted"
-                          title="Esperando confirmación de nuestro servidor. Todavía no ha salido hacia WhatsApp.">
+                          appAyuda="Esperando confirmación de nuestro servidor. Todavía no ha salido hacia WhatsApp.">
                       <app-icon name="clock" [size]="12" />
                       <span class="text-3xs font-semibold">Enviando</span>
                     </span>
                   } @else if (item.mensaje.envioLocal === 'AMBIGUO') {
                     <span class="inline-flex items-center gap-1 ml-1 text-text-muted"
-                          title="Se perdió la respuesta del servidor y el mensaje puede haber salido igualmente. Reintentar es seguro: lleva la misma clave de envío, así que el servidor devolverá el mensaje que ya existe en vez de mandar otro.">
+                          appAyuda="Se perdió la respuesta del servidor y el mensaje puede haber salido igualmente. Reintentar es seguro: lleva la misma clave de envío, así que el servidor devolverá el mensaje que ya existe en vez de mandar otro.">
                       <app-icon name="alert-circle" [size]="12" />
                       <span class="text-3xs font-semibold">No se pudo confirmar</span>
                       @if (item.mensaje.clientMessageId) {
@@ -524,7 +524,7 @@
                     @case ('INCIERTO') {
                       <span
                         class="inline-flex items-center gap-0.5 ml-1 text-text-muted"
-                        title="No se pudo confirmar si llegó: se cortó la conexión con WhatsApp mientras se enviaba. NO lo reenvíes todavía — puede haberse entregado igual. Si salió, el tick se corrige solo en unos minutos.">
+                        appAyuda="No se pudo confirmar si llegó: se cortó la conexión con WhatsApp mientras se enviaba. NO lo reenvíes todavía — puede haberse entregado igual. Si salió, el tick se corrige solo en unos minutos.">
                         <app-icon name="clock" [size]="12" />
                         <span class="text-3xs font-semibold">Sin confirmar</span>
                       </span>

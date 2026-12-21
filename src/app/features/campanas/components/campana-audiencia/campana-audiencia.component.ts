@@ -41,6 +41,7 @@ import {
 import { Campana, MAX_DESTINATARIOS_CAMPANA } from '../../campana.model';
 import { CampanasService } from '../../campanas.service';
 import { FechaClinicaPipe } from '../../../../core/fechas/fecha-clinica.pipe';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 /** De más a menos valor: el orden en que se eligen. */
 const CATEGORIAS: readonly CategoriaCliente[] = ['GOLD', 'SILVER', 'BRONZE', 'PROSPECTO'];
@@ -58,6 +59,7 @@ const CATEGORIAS: readonly CategoriaCliente[] = ['GOLD', 'SILVER', 'BRONZE', 'PR
 @Component({
   selector: 'app-campana-audiencia',
   imports: [
+    AyudaDirective,
     BadgeComponent,
     ButtonComponent,
     EmptyStateComponent,

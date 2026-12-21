@@ -12,6 +12,7 @@ import {
   tiempoDeEspera,
 } from '../../atencion-humana';
 import { ConversacionesStateService } from '../../services/conversaciones-state.service';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 /**
  * El bloque de atención humana del chat: por qué y desde cuándo espera a una
@@ -30,7 +31,7 @@ import { ConversacionesStateService } from '../../services/conversaciones-state.
  */
 @Component({
   selector: 'app-atencion-humana',
-  imports: [BadgeComponent, ButtonComponent, IconComponent],
+  imports: [AyudaDirective, BadgeComponent, ButtonComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './atencion-humana.component.html',
   styleUrl: './atencion-humana.component.css',

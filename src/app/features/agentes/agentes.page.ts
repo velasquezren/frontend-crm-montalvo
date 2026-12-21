@@ -32,6 +32,7 @@ import { AgentesService } from './agentes.service';
 import { DialogService } from '../../shared/components/dialog/dialog.service';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { TemplateRef, ViewContainerRef } from '@angular/core';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 /**
  * Los tres roles, no dos: filtrar sin SUPER_ADMIN dejaba invisible justo al rol
@@ -46,6 +47,7 @@ export type FiltroRolAgentes = 'TODOS' | RolUsuario;
 @Component({
   selector: 'app-agentes-page',
   imports: [
+    AyudaDirective,
     ModalComponent,
     LoadingSkeletonComponent,
     KpiCardComponent,

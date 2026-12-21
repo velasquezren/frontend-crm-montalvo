@@ -429,7 +429,7 @@
                 <td class="text-text-muted text-xs whitespace-nowrap">{{ venta.createdAt | date: 'dd/MM/yy HH:mm' }}</td>
                 <td>
                   <div class="flex items-center gap-1.5" (click)="$event.stopPropagation()">
-                    <span [title]="venta.estado === 'PERDIDA' ? venta.motivoPerdida : null">
+                    <span [appAyuda]="venta.estado === 'PERDIDA' ? venta.motivoPerdida : null">
                       <app-badge [variant]="estadoBadge[venta.estado]">
                         {{ estadoLabel[venta.estado] }}
                       </app-badge>

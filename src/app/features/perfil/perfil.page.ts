@@ -35,11 +35,13 @@ import { ImageViewerComponent } from '../../shared/components/image-viewer/image
 import { AvisosLineasComponent } from '../lineas-whatsapp/avisos-lineas.component';
 import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { DialogService } from '../../shared/components/dialog/dialog.service';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-perfil',
   imports: [
+    AyudaDirective,
     ReactiveFormsModule,
     PageHeaderComponent,
     ErrorCargaComponent,

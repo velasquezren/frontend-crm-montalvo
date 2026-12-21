@@ -142,3 +142,10 @@ test('una ventana emergente no se arma a mano', () => {
   assert.deepEqual(revisarPlantilla(marco, 'src/app/shared/components/modal/modal.component.ts'), []);
   assert.deepEqual(revisarPlantilla('<div class="absolute animate-modal-pop"></div>', 'src/app/features/x/x.page.html'), []);
 });
+
+test('una explicación no va en title: no llega al teléfono', () => {
+  const larga = 'Chats resueltos o sin mensajes en 30 días. Se reabren solos si la paciente escribe.';
+  assert.deepEqual(revisarPlantilla(`<span title="${larga}">Cerradas</span>`).map(p => p.regla), ['ayuda-solo-raton']);
+  assert.deepEqual(revisarPlantilla(`<span appAyuda="${larga}">Cerradas</span><button title="Copiar PAC" aria-label="Copiar PAC"></button>
+    <app-empty-state title="${larga}" />`), []);
+});

@@ -4,6 +4,7 @@ import { IconComponent } from '../../../../shared/components/icon/icon.component
 import { MensajeApi } from '../../conversacion.model';
 import { explicacionErrorWhatsapp } from '../../error-whatsapp';
 import { sinFormato } from '../../vista-previa';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 /**
  * Vista previa del último mensaje en la tarjeta de conversación de la bandeja.
@@ -11,7 +12,7 @@ import { sinFormato } from '../../vista-previa';
  */
 @Component({
   selector: 'app-conversacion-preview',
-  imports: [IconComponent],
+  imports: [AyudaDirective, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (borrador(); as texto) {
@@ -45,7 +46,7 @@ import { sinFormato } from '../../vista-previa';
           }
           <!-- Lo último lo contestó la IA: se ve sin abrir el chat. -->
           @if (ultimo.asistente) {
-            <app-icon name="bot" [size]="13" class="text-primary shrink-0" title="Lo respondió el asistente de IA" />
+            <app-icon name="bot" [size]="13" class="text-primary shrink-0" appAyuda="Lo respondió el asistente de IA" />
           }
         }
         @switch (ultimo.tipo) {

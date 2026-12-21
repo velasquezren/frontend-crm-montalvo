@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { formatearNumero, MonedaService, MonedaVisualizacion } from '../../../core/moneda/moneda.service';
+import { AyudaDirective } from '../../directives/ayuda.directive';
 
 /**
  * Selector de moneda de visualización (Bs / $us).
@@ -21,6 +22,7 @@ import { formatearNumero, MonedaService, MonedaVisualizacion } from '../../../co
  */
 @Component({
   selector: 'app-moneda-toggle',
+  imports: [AyudaDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="crm-segmento crm-segmento-compacto" role="group" aria-label="Selector de moneda">
@@ -30,7 +32,7 @@ import { formatearNumero, MonedaService, MonedaVisualizacion } from '../../../co
         class="crm-segmento-opcion"
         [class.crm-segmento-opcion-activo]="monedaService.esBob()"
         [attr.aria-pressed]="monedaService.esBob()"
-        title="Visualizar montos en Bolivianos (Bs)">
+        appAyuda="Visualizar montos en Bolivianos (Bs)">
         Bs
       </button>
       <button
@@ -39,7 +41,7 @@ import { formatearNumero, MonedaService, MonedaVisualizacion } from '../../../co
         class="crm-segmento-opcion"
         [class.crm-segmento-opcion-activo]="monedaService.esUsd()"
         [attr.aria-pressed]="monedaService.esUsd()"
-        [title]="tituloUsd()">
+        [appAyuda]="tituloUsd()">
         $us
       </button>
     </div>

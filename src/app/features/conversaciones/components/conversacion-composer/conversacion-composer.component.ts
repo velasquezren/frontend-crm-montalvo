@@ -37,6 +37,7 @@ import { faltaParaEnviar } from '../../plantillas';
 import { NombreClientePipe } from '../../../../shared/pipes/nombre-cliente.pipe';
 import { buscarAtajos, insertarEnCursor, rellenarNombre } from '../../atajos';
 import { reducirFoto, seReduce } from '../../../../shared/models/reducir-foto';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 /**
  * Un archivo del envío, en el orden en que la agente lo eligió. Mientras sube
@@ -127,6 +128,7 @@ export function esEnlaceInternoDelPortal(texto: string): boolean {
 @Component({
   selector: 'app-conversacion-composer',
   imports: [
+    AyudaDirective,
     ModalComponent,
     CuposMedicoComponent,
     DrawerComponent,

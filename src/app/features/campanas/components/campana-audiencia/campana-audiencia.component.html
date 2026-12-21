@@ -37,7 +37,7 @@
       <app-button
         icon="send"
         [disabled]="!!motivoSinCampana()"
-        [title]="motivoSinCampana() ?? 'Lanzar una campaña de Marketing a estas ' + resumen().elegibles + ' pacientes'"
+        [appAyuda]="motivoSinCampana() ?? 'Lanzar una campaña de Marketing a estas ' + resumen().elegibles + ' pacientes'"
         (clicked)="abrirNuevaCampana()">
         Crear campaña
       </app-button>

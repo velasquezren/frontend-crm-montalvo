@@ -14,6 +14,7 @@ import {
   origenDeCategoria,
 } from '../../../shared/models/cliente-categoria.model';
 import { ClientesService } from '../clientes.service';
+import { AyudaDirective } from '../../../shared/directives/ayuda.directive';
 
 /** El `value` del selector que devuelve la categoría al cálculo. */
 const AUTOMATICA = 'AUTOMATICA';
@@ -30,11 +31,11 @@ const AUTOMATICA = 'AUTOMATICA';
  */
 @Component({
   selector: 'app-categoria-paciente',
-  imports: [BadgeComponent, SelectComponent],
+  imports: [AyudaDirective, BadgeComponent, SelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-wrap items-center gap-2">
-      <app-badge [variant]="badge[categoria()]" [icon]="icono[categoria()]" [title]="origen()">
+      <app-badge [variant]="badge[categoria()]" [icon]="icono[categoria()]" [appAyuda]="origen()">
         {{ etiqueta[categoria()] }}
       </app-badge>
       <span class="text-2xs text-text-muted">{{ fijadaEn() ? 'Fijada a mano' : 'Automática' }}</span>

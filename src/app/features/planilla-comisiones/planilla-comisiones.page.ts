@@ -75,6 +75,7 @@ import {
 } from './planilla.model';
 import { DesgloseComisionesComponent } from './components/desglose-comisiones.component';
 import { FechaClinicaPipe } from '../../core/fechas/fecha-clinica.pipe';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 type Pestana = 'IMPORTAR' | 'CLASIFICACION' | 'PLANES' | 'REPORTES' | 'CONFIGURACION';
 
@@ -109,6 +110,7 @@ interface DocumentoDescargable {
 @Component({
   selector: 'app-planilla-comisiones',
   imports: [
+    AyudaDirective,
     CierrePeriodoComponent,
     TablaLiquidacionComponent,
     DesgloseComisionesComponent,

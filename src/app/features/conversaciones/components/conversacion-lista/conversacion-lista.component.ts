@@ -27,6 +27,7 @@ import { InicialesClientePipe, NombreClientePipe } from '../../../../shared/pipe
 import { ConversacionPreviewComponent } from './conversacion-preview.component';
 import { iconoDeAtencion, MOTIVO_ATENCION_CORTO, quienAtiende, tiempoDeEspera, varianteDeAtencion } from '../../atencion-humana';
 import { horaDeFila } from '../../presentacion-chat';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 interface PestanaInbox {
   readonly tab: FiltroInbox;
@@ -60,6 +61,7 @@ const PESTANA_ATENCION: PestanaInbox = {
 @Component({
   selector: 'app-conversacion-lista',
   imports: [
+    AyudaDirective,
     InicialesClientePipe,
     NombreClientePipe,
     AvatarComponent,

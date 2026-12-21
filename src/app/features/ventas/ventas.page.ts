@@ -66,6 +66,7 @@ import { InicialesClientePipe, NombreClientePipe } from '../../shared/pipes/nomb
 import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { AgenteResumen } from '../../shared/models/agente';
 import { ConversacionesService } from '../conversaciones/conversaciones.service';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 type FiltroVenta = EstadoVenta | 'TODAS';
 
@@ -209,6 +210,7 @@ function calcularRangoFechas(
 @Component({
   selector: 'app-ventas',
   imports: [
+    AyudaDirective,
     InicialesClientePipe,
     NombreClientePipe,
     PageHeaderComponent,

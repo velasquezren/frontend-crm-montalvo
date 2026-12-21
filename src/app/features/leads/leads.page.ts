@@ -54,6 +54,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { reflejarEnUrl } from '../../core/ui/reflejar-en-url';
 import { InicialesClientePipe, NombreClientePipe } from '../../shared/pipes/nombre-cliente.pipe';
 import { valorOVacio } from '../../core/api/valor-o-vacio';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 type FiltroOrigen = OrigenLeadApi | 'TODOS';
 
@@ -64,6 +65,7 @@ type FiltroOrigen = OrigenLeadApi | 'TODOS';
 @Component({
   selector: 'app-leads',
   imports: [
+    AyudaDirective,
     InicialesClientePipe,
     NombreClientePipe,
     PageHeaderComponent,

@@ -33,6 +33,7 @@ import { ComposicionPagoComponent } from './partes/composicion-pago.component';
 import { FichaCabeceraComponent } from './partes/ficha-cabecera.component';
 import { MetaPlanes, MetasAgenteComponent, TramoCirugia } from './partes/metas-agente.component';
 import { RepartoCanal, VentasAgenteComponent } from './partes/ventas-agente.component';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 /** La página de ventas del mes con el reparto por canal que el servidor agrega. */
 interface VentasConCanales extends RespuestaPaginada<VentaImportada> {
@@ -70,6 +71,7 @@ interface VentasConCanales extends RespuestaPaginada<VentaImportada> {
 @Component({
   selector: 'app-desempeno-agentes',
   imports: [
+    AyudaDirective,
     PageHeaderComponent,
     FilterChipComponent,
     IconComponent,

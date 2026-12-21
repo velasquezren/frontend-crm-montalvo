@@ -50,6 +50,7 @@ import { reflejarEnUrl } from '../../core/ui/reflejar-en-url';
 import { InicialesClientePipe, NombreClientePipe } from '../../shared/pipes/nombre-cliente.pipe';
 import { SelectComponent } from '../../shared/components/select/select.component';
 import { valorOVacio } from '../../core/api/valor-o-vacio';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 type FiltroCategoria = CategoriaCliente | 'TODOS';
 
@@ -63,6 +64,7 @@ type PestanaModal = 'EXPEDIENTE' | 'CONTACTO' | 'NOTAS';
 @Component({
   selector: 'app-clientes',
   imports: [
+    AyudaDirective,
     SelectComponent,
     InicialesClientePipe,
     NombreClientePipe,

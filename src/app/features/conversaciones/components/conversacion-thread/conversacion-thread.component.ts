@@ -38,6 +38,7 @@ import { firmaDeAutor } from '../../presentacion-chat';
 import { textoExtra } from '../../../../core/api/datos-extra';
 import { InicialesClientePipe, NombreClientePipe } from '../../../../shared/pipes/nombre-cliente.pipe';
 import { InteraccionPreviewComponent } from '../interaccion-preview/interaccion-preview.component';
+import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 
 
 /**
@@ -48,6 +49,7 @@ import { InteraccionPreviewComponent } from '../interaccion-preview/interaccion-
 @Component({
   selector: 'app-conversacion-thread',
   imports: [
+    AyudaDirective,
     AtencionHumanaComponent,
     PagoPromocionComponent,
     InteraccionPreviewComponent,

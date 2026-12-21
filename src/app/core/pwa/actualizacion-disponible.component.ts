@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { PwaUpdateService } from './pwa-update.service';
+import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 
 /**
  * Rastro permanente de "hay versión nueva", en la cabecera.
@@ -19,7 +20,7 @@ import { PwaUpdateService } from './pwa-update.service';
  */
 @Component({
   selector: 'app-actualizacion-disponible',
-  imports: [IconComponent],
+  imports: [AyudaDirective, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (pwaUpdate.actualizacionPendiente()) {
@@ -29,7 +30,7 @@ import { PwaUpdateService } from './pwa-update.service';
         class="flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-full shrink-0
                text-secondary-texto bg-info-bg border border-info/20
                hover:bg-info/15 transition-colors duration-200 cursor-pointer"
-        title="Nueva versión del CRM disponible — haz clic para actualizar"
+        appAyuda="Nueva versión del CRM disponible — haz clic para actualizar"
         aria-label="Nueva versión disponible, actualizar ahora">
         <app-icon name="rotate-cw" [size]="14" />
         <span class="hidden sm:inline text-2xs font-semibold whitespace-nowrap">Actualizar</span>

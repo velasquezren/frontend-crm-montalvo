@@ -289,6 +289,24 @@
 /* ==========================================================================
    Animaciones & Micro-interacciones (2026 Spring Easing & Hardware Accelerated)
    ========================================================================== */
+/* El globo de `appAyuda` (shared/directives/ayuda.directive.ts): oscuro y
+   pequeño, para no confundirse con un panel ni con un aviso. No recibe el
+   puntero: es una etiqueta, no algo que se pueda tocar. */
+.crm-ayuda {
+  display: block;
+  max-width: min(18rem, calc(100vw - 16px));
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--color-text-dark);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--shadow-subtle);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
 /* Objetivo táctil mínimo (WCAG 2.2, 2.5.8: 24×24 px) para un botón de solo
    ícono que va pegado a un dato —copiar teléfono o PAC, cerrar un menú— y no
    puede crecer sin mover la fila. Un área invisible centrada recibe el toque;

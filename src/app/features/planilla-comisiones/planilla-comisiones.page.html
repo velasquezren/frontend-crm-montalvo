@@ -727,7 +727,7 @@
                     @if (v.requiereRevision) {
                       <app-badge variant="critical">Revisar</app-badge>
                     } @else if (!v.comisionable) {
-                      <span class="text-2xs font-semibold text-text-muted" [title]="v.motivoExclusion ?? ''">No comisiona</span>
+                      <span class="text-2xs font-semibold text-text-muted" [appAyuda]="v.motivoExclusion ?? ''">No comisiona</span>
                     } @else if (v.ajustadaManual) {
                       <app-badge variant="info">Ajustada</app-badge>
                     } @else {

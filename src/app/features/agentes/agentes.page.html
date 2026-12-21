@@ -120,7 +120,7 @@
                       variant="critical"
                       size="sm"
                       [disabled]="agente.id === usuarioActual()?.id"
-                      [title]="agente.id === usuarioActual()?.id
+                      [appAyuda]="agente.id === usuarioActual()?.id
                         ? 'No puedes desactivar tu propia cuenta'
                         : 'Desactivar cuenta'"
                       (clicked)="confirmarBaja(agente, modalBaja)">

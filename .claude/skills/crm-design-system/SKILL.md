@@ -114,6 +114,17 @@ el mismo verde: `<app-badge variant="info">` ya pinta su texto así. El gris
 tampoco en un *placeholder*. `verificar-ui` rechaza `text-secondary`, `text-info`
 y `text-text-muted/N` en etiquetas de texto.
 
+## Ayudas: `appAyuda`, no `title`
+
+Lo que explica algo —qué significa una insignia, por qué un botón está apagado,
+qué hace un filtro— va con la directiva `appAyuda`
+(`shared/directives/ayuda.directive.ts`): un globo oscuro que sale con el ratón,
+con el foco del teclado y, en el teléfono, al tocar un dato o al mantener
+pulsado un control. El `title` del navegador no existe en táctil. Se conserva
+`title` solo para el nombre corto de un botón de ícono o el texto completo de
+algo recortado; `verificar-ui` rechaza un `title` de más de 60 caracteres. Una
+explicación larga con título es `<app-info-hint>`.
+
 ## Confirmar antes de lo que no se deshace
 
 Borrar, anular o descartar cambios se pregunta con `DialogService.confirmar()`

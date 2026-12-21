@@ -24,7 +24,7 @@
         <app-filter-chip
           size="sm"
           [transitions]="false"
-          title="Chats resueltos o sin mensajes en 30 días. Se reabren solos si la paciente escribe o si le contestas."
+          appAyuda="Chats resueltos o sin mensajes en 30 días. Se reabren solos si la paciente escribe o si le contestas."
           [active]="viendoCerradas()"
           [count]="state.stats().cerradas"
           (clicked)="alternarCerradas()">
@@ -80,7 +80,7 @@
         }
       }
       @if (state.isAdmin()) {
-        <div class="flex-1 min-w-0" title="Equipo: todos los chats. Míos: los tuyos y los sin asignar. O los de una agente.">
+        <div class="flex-1 min-w-0" appAyuda="Equipo: todos los chats. Míos: los tuyos y los sin asignar. O los de una agente.">
           <app-select
             size="sm"
             icono="users"
@@ -118,7 +118,7 @@
           (touchstart)="precargar(p.tab)"
           (keydown)="moverConTeclado($event, i)"
           [attr.aria-pressed]="state.filtroTab() === p.tab"
-          [title]="p.ayuda"
+          [appAyuda]="p.ayuda"
           [class]="state.filtroTab() === p.tab ? 'text-primary font-bold border-primary' : 'text-text-muted hover:text-text-dark font-medium border-transparent'"
           class="flex-1 min-w-0 flex flex-col items-center gap-1 px-1.5 pb-2 -mb-px border-b-2 cursor-pointer">
           <span class="text-xs leading-tight">{{ p.etiqueta }}</span>
@@ -211,9 +211,9 @@
                 <!-- Un médico de la clínica no es una paciente ni una venta: se dice antes que nada,
                      y entonces su categoría de paciente no aporta. -->
                 @if (chat.medico) {
-                  <app-badge variant="info" icon="briefcase" class="shrink-0" [title]="'Médico de la clínica (' + chat.medico + '): consulta su agenda con el asistente. No es una paciente.'">Médico</app-badge>
+                  <app-badge variant="info" icon="briefcase" class="shrink-0" [appAyuda]="'Médico de la clínica (' + chat.medico + '): consulta su agenda con el asistente. No es una paciente.'">Médico</app-badge>
                 } @else if (chat.cliente.categoria === 'GOLD') {
-                  <app-badge variant="gold" icon="star" class="shrink-0" title="Paciente Gold: gastó $3.500 o más en 12 meses, o la fijaron a mano">Gold</app-badge>
+                  <app-badge variant="gold" icon="star" class="shrink-0" appAyuda="Paciente Gold: gastó $3.500 o más en 12 meses, o la fijaron a mano">Gold</app-badge>
                 }
                 @if (chat.cliente.pac) {
                   <span class="crm-meta-clave text-3xs shrink-0" title="Código PAC en FileMaker">
@@ -246,7 +246,7 @@
                   <app-badge
                     [variant]="varianteDeAtencion(atencion.prioridad)"
                     [icon]="iconoDeAtencion(atencion.prioridad)"
-                    [title]="motivoCorto[atencion.motivo] + ': espera desde hace ' + tiempoDeEspera(atencion.solicitadaEn, state.ahora())">
+                    [appAyuda]="motivoCorto[atencion.motivo] + ': espera desde hace ' + tiempoDeEspera(atencion.solicitadaEn, state.ahora())">
                     {{ motivoCorto[atencion.motivo] }} · {{ tiempoDeEspera(atencion.solicitadaEn, state.ahora()) }}
                   </app-badge>
                 } @else if (atencion.tomadaPor; as quien) {
@@ -254,7 +254,7 @@
                   <app-badge
                     [variant]="atencion.prioridad === 'CRITICA' ? 'critical' : 'neutral'"
                     [icon]="iconoDeAtencion(atencion.prioridad)"
-                    [title]="motivoCorto[atencion.motivo] + ': la atiende ' + quien.nombre">
+                    [appAyuda]="motivoCorto[atencion.motivo] + ': la atiende ' + quien.nombre">
                     {{ atencion.prioridad === 'CRITICA' ? 'Emergencia · ' : '' }}{{ quienAtiende(quien, state.currentUserId()) }}
                   </app-badge>
                 }

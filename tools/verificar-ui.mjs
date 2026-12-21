@@ -65,6 +65,14 @@ export function revisarPlantilla(texto, archivo = 'plantilla.html') {
         if (/(?:^|\s)(?:[\w-]+:)*uppercase(?:\s|$)/.test(clases)) {
           reportar('mayusculas', 'Títulos y etiquetas van en tipo oración, sin uppercase ni tracking: se leen mejor y más naturales.');
         }
+        /* Una frase larga en `title` es una explicación, y el `title` no llega al
+           teléfono ni al teclado: va en appAyuda. Los `title` cortos (el nombre de
+           un botón, un texto recortado) no molestan. `<app-empty-state>` y
+           `<app-page-header>` usan `title` como su título visible. */
+        const tituloNativo = atributo('title')?.value ?? '';
+        if (tituloNativo.length > 60 && !node.name.startsWith('app-empty') && !node.name.startsWith('app-page') && !node.name.startsWith('app-error')) {
+          reportar('ayuda-solo-raton', 'Una explicación en `title` solo se ve con el ratón: usa appAyuda (o <app-info-hint> si es larga).');
+        }
         if (/(?:^|\s)animate-modal-pop(?:\s|$)/.test(clases) && /(?:^|\s)pointer-events-auto(?:\s|$)/.test(clases) && !archivo.includes('shared/components/')) {
           reportar('modal-a-mano', 'El marco de una ventana emergente es <app-modal> (o DialogService.confirmar()): no lo armes a mano.');
         }

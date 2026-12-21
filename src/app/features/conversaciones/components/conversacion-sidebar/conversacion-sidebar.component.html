@@ -169,14 +169,14 @@
             <app-badge
               [variant]="categoriaBadge[chat.cliente.categoria]"
               [icon]="categoriaIcono[chat.cliente.categoria]"
-              [title]="origenDeCategoria(chat.cliente.categoriaFijadaEn)">
+              [appAyuda]="origenDeCategoria(chat.cliente.categoriaFijadaEn)">
               {{ categoriaLabel[chat.cliente.categoria] }}
             </app-badge>
             @if (chat.cliente.bajaPromocionesEn; as baja) {
               <!-- Tocó «No me interesa»: las plantillas de Marketing ya no le
                    salen; citas y resultados, sí. Se reactiva editando la ficha,
                    y solo si ella lo pide. -->
-              <app-badge variant="neutral" [title]="'Pidió no recibir promociones el ' + (baja | date: 'd MMM y')">
+              <app-badge variant="neutral" [appAyuda]="'Pidió no recibir promociones el ' + (baja | date: 'd MMM y')">
                 Sin promociones
               </app-badge>
             }
@@ -253,7 +253,7 @@
                     target="_blank"
                     rel="noopener"
                     class="accion-telefono accion-telefono--whatsapp"
-                    title="Abrir en mi WhatsApp (fuera del CRM)"
+                    appAyuda="Abrir en mi WhatsApp (fuera del CRM)"
                     aria-label="Abrir esta conversación en mi WhatsApp personal">
                     <app-icon name="message-circle" [size]="13" />
                   </a>
