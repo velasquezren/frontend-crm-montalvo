@@ -57,6 +57,22 @@ describe('Resultados: corregir teléfono no es reenviar', () => {
     },
   );
 
+  it('un aviso de FileMaker al WhatsApp de otra ficha se ve en la fila: quién lo pidió y a quién le llegó', async () => {
+    await montar({
+      ...base, conversacionId: 'chat-de-la-madre',
+      aviso: {
+        enviadoEn: '2026-11-06T13:30:00Z', estadoMensaje: 'ENTREGADO', enviadoPor: 'FileMaker', usuarioFilemaker: 'recepcion2',
+        otroDestinatario: { nombre: 'Madre sintética', telefono: '+59170000094' },
+      },
+    });
+    const texto = (fixture.nativeElement as HTMLElement).textContent?.replace(/\s+/g, ' ') ?? '';
+    expect(texto).toContain('El aviso fue al WhatsApp de Madre sintética · +59170000094');
+    expect(texto).toContain('Desde FileMaker · recepcion2');
+    /* El teléfono del paciente sigue a la vista: es el de su ficha, no el del aviso. */
+    expect(texto).toContain('+59170000001');
+    expect((fixture.nativeElement as HTMLElement).querySelector('a[aria-label="Ir al chat de Madre sintética"]')).not.toBeNull();
+  });
+
   it('corregir un teléfono ya avisado hace solo PATCH y conserva la entrega anterior', async () => {
     const fila: EntregaResultado = { ...base, aviso: { enviadoEn: '2026-10-01T12:00:00Z', estadoMensaje: 'ENTREGADO' } };
     await montar(fila);

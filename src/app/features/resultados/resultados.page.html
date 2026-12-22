@@ -108,6 +108,17 @@
                 @if (fila.pacientePortal.ci; as ci) { <span class="crm-meta-clave">CI {{ ci }}</span> }
               </div>
             }
+            <!-- FileMaker puede mandar el aviso al WhatsApp de otra ficha (madre
+                 e hija comparten número). El teléfono de arriba es el del
+                 paciente; aquí va a quién le llegó de verdad. -->
+            @if (fila.aviso?.otroDestinatario; as otro) {
+              <p class="mt-1 flex items-start gap-1.5 text-xs text-text-dark whitespace-normal">
+                <app-icon name="users" [size]="13" class="text-text-muted shrink-0 mt-px" />
+                <span>
+                  El aviso fue al WhatsApp de <strong class="font-semibold">{{ otro.nombre }}</strong>@if (otro.telefono) { · <span class="tabular-nums">{{ otro.telefono }}</span>}
+                </span>
+              </p>
+            }
           </td>
           <td class="text-left">
             <p class="text-xs text-text-muted mb-1">{{ nombresTipo[fila.tipo ?? 'ECOGRAFIA'] }}</p>
@@ -141,6 +152,10 @@
                 <p class="mt-2 max-w-xs whitespace-normal break-words text-xs text-text-muted">{{ orientacion }}</p>
               }
             }
+            <!-- Quién lo mandó y desde dónde: FileMaker (al imprimir) o esta cola. -->
+            @if (procedenciaAviso(fila); as procedencia) {
+              <p class="mt-1 text-2xs text-text-muted whitespace-normal break-words">{{ procedencia }}</p>
+            }
           </td>
           <td class="text-right">
             <div class="flex flex-wrap items-center justify-end gap-2">
@@ -153,8 +168,8 @@
                   routerLink="/conversaciones"
                   [queryParams]="{ id: chat }"
                   class="crm-accion-enlace crm-accion-enlace-whatsapp"
-                  title="Ir al chat del paciente"
-                  [attr.aria-label]="'Ir al chat de ' + fila.pacientePortal.nombre">
+                  [title]="fila.aviso?.otroDestinatario ? 'Ir al chat donde está el aviso' : 'Ir al chat del paciente'"
+                  [attr.aria-label]="'Ir al chat de ' + (fila.aviso?.otroDestinatario?.nombre ?? fila.pacientePortal.nombre)">
                   <app-icon name="message-circle" [size]="14" />
                 </a>
               }
@@ -240,6 +255,14 @@
           Se enviará a <strong>{{ ficha | nombreCliente }}</strong>
           @if (ficha.telefono) { al número <strong class="tabular-nums">{{ ficha.telefono }}</strong>. } @else { por su usuario de WhatsApp. }
         </p>
+        @if (fila.aviso?.otroDestinatario; as otro) {
+          <!-- Desde esta pantalla el aviso va siempre a la ficha del paciente:
+               si el anterior fue a otro WhatsApp, que no sorprenda el cambio. -->
+          <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+            El aviso anterior salió de FileMaker al WhatsApp de <strong>{{ otro.nombre }}</strong>.
+            Este irá al número del paciente; para volver a usar aquel, envíalo desde FileMaker.
+          </p>
+        }
         @if (fila.vinculo === 'CI') {
           <!-- El PAC es único en los dos sistemas; el CI se teclea a mano en
                cada uno. Por eso con CI se pide mirar el nombre antes. -->

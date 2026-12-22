@@ -39,6 +39,7 @@ import {
   orientacionEntrega,
   PESTANAS_COLA,
   problemaDeEntrega,
+  procedenciaAviso,
   sePuedeEntregar,
   sePuedeRenovar,
 } from './resultado.model';
@@ -204,6 +205,7 @@ export class ResultadosPage {
   protected readonly estadoEntrega = estadoEntrega;
   protected readonly problemaDeEntrega = problemaDeEntrega;
   protected readonly orientacionEntrega = orientacionEntrega;
+  protected readonly procedenciaAviso = procedenciaAviso;
   protected readonly distintos = nombresDistintos;
 
   /** Ficha cuyo teléfono se está corrigiendo, y el valor tecleado. */

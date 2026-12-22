@@ -43,10 +43,16 @@ export interface EntregaResultado {
     readonly estadoMensaje: EstadoMensaje | null;
     /** Opcional para convivir con el backend anterior durante la publicación. */
     readonly codigoErrorEnvio?: number | null;
+    /** La cuenta del CRM que lo envió («FileMaker» si salió de allí). Opcional: backend anterior. */
+    readonly enviadoPor?: string | null;
+    /** Quién pulsó el botón en FileMaker; `null` = se envió desde esta pantalla. */
+    readonly usuarioFilemaker?: string | null;
+    /** A quién le llegó cuando no es la ficha del paciente (FileMaker eligió otro WhatsApp). */
+    readonly otroDestinatario?: { readonly nombre: string; readonly telefono: string | null } | null;
   } | null;
   /** Primera vez que el paciente abrió su informe. Entregado no es visto: esto sí. */
   readonly abiertoEn: string | null;
-  /** Su chat en la línea de resultados, si ya existe: donde está el aviso y donde contestará. */
+  /** El chat de la línea de resultados donde está el aviso (el de quien lo recibió), si ya existe. */
   readonly conversacionId: string | null;
 }
 
@@ -157,6 +163,18 @@ export function orientacionEntrega(fila: EntregaResultado): string | null {
   if (fila.aviso.estadoMensaje === null) return 'El aviso se está procesando. Espera la confirmación.';
   if (fila.aviso.estadoMensaje === 'ENVIADO') return 'WhatsApp aún no confirmó la entrega. No vuelvas a enviarlo.';
   return 'El aviso llegó por WhatsApp; el paciente todavía no abrió el informe.';
+}
+
+/**
+ * De dónde salió el aviso y quién lo mandó. El mismo informe se puede avisar
+ * desde FileMaker (al imprimirlo) o desde esta cola, y antes la fila no lo
+ * decía: ante un «no me llegó» había que ir a la constancia del mes.
+ */
+export function procedenciaAviso(fila: EntregaResultado): string | null {
+  const aviso = fila.aviso;
+  if (!aviso) return null;
+  if (aviso.usuarioFilemaker) return `Desde FileMaker · ${aviso.usuarioFilemaker}`;
+  return aviso.enviadoPor ? `Desde el CRM · ${aviso.enviadoPor}` : null;
 }
 
 /**

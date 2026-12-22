@@ -16,6 +16,7 @@ import {
   orientacionEntrega,
   PESTANAS_COLA,
   problemaDeEntrega,
+  procedenciaAviso,
   sePuedeEntregar,
   sePuedeRenovar,
 } from './resultado.model';
@@ -282,5 +283,21 @@ describe('estados de entrega sin falsas confirmaciones', () => {
   });
   it('si el paciente ya lo abrió no ofrece avisarle de nuevo aunque no haya aviso CRM', () => {
     expect(sePuedeEntregar({ ...base, abiertoEn: '2026-01-02T12:00:00Z', aviso: null })).toBe(false);
+  });
+});
+
+/* El mismo informe se avisa desde FileMaker (al imprimirlo) o desde la cola. */
+describe('de dónde salió el aviso', () => {
+  const aviso = { enviadoEn: '2026-11-04T14:00:00Z', estadoMensaje: 'ENTREGADO' as const };
+  it('desde FileMaker nombra a quien pulsó allí, no a la cuenta fija del CRM', () => {
+    expect(procedenciaAviso({ ...base, aviso: { ...aviso, enviadoPor: 'FileMaker', usuarioFilemaker: 'recepcion2' } }))
+      .toBe('Desde FileMaker · recepcion2');
+  });
+  it('desde el CRM nombra a la asistente', () => {
+    expect(procedenciaAviso({ ...base, aviso: { ...aviso, enviadoPor: 'Ana', usuarioFilemaker: null } })).toBe('Desde el CRM · Ana');
+  });
+  it('sin aviso, o con un backend que todavía no lo manda, no inventa nada', () => {
+    expect(procedenciaAviso({ ...base, aviso: null })).toBeNull();
+    expect(procedenciaAviso({ ...base, aviso })).toBeNull();
   });
 });
