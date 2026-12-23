@@ -127,6 +127,8 @@ export class RangoFechasComponent {
 
   protected esActivo(atajo: Atajo): boolean {
     const { desde, hasta } = atajo.rango(this.hoy);
-    return desde === this.desde() && hasta === this.hasta();
+    /* Sin fin y sin futuro posible, el rango llega hasta hoy: es el mismo. */
+    const fin = this.hasta() || (this.tope() === 'pasado' ? this.hoy : '');
+    return desde === this.desde() && hasta === fin;
   }
 }

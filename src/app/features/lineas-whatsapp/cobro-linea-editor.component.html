@@ -38,7 +38,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <app-input label="Banco" placeholder="Ej.: Banco BCP…" [value]="borrador().banco" (valueChange)="cambiar({ banco: $event })" />
-        <app-fecha label="Vence el (opcional)" [value]="borrador().venceEl ?? ''" (valueChange)="cambiar({ venceEl: $event })" />
+        <app-fecha #vence label="Vence el (opcional)" [value]="borrador().venceEl ?? ''" (valueChange)="cambiar({ venceEl: $event })" />
       </div>
       <app-input
         label="A nombre de"
@@ -73,7 +73,7 @@
       </p>
       <div class="flex items-center gap-2 shrink-0">
         <app-button variant="ghost" size="sm" (clicked)="cerrar.emit()">Cerrar</app-button>
-        <app-button size="sm" icon="check" [loading]="guardando()" (clicked)="guardar()">Guardar cobro</app-button>
+        <app-button size="sm" icon="check" [disabled]="vence.invalida()" [loading]="guardando()" (clicked)="guardar()">Guardar cobro</app-button>
       </div>
     </div>
   }

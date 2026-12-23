@@ -52,13 +52,32 @@ describe('app-fecha', () => {
   it('enseña la fecha como se escribe aquí y acepta lo tecleado, poniendo las barras', async () => {
     await montar();
     expect(campo().value).toBe('23/12/2026');
-    await teclear('05012027', false);
-    expect(campo().value).toBe('05/01/2027');
+    /* Cifra a cifra, como en el teléfono: pegarla de golpe escondía que las barras fallaban a partir de la quinta. */
+    campo().value = '';
+    for (const cifra of '0501202') await teclear(campo().value + cifra, false);
+    expect(campo().value).toBe('05/01/202');
     expect(fixture.componentInstance.valor()).toBe('2026-12-23');
-    campo().dispatchEvent(new Event('blur'));
-    await asentar();
+    /* Completa, vale ya: el botón de guardar se enciende sin tener que salir del campo. */
+    await teclear(campo().value + '7', false);
+    expect(campo().value).toBe('05/01/2027');
     expect(fixture.componentInstance.valor()).toBe('2027-01-05');
     expect(error()).toBeUndefined();
+  });
+
+  it('con algo que no es fecha, el formulario no se envía: guardaría la fecha anterior sin decirlo', async () => {
+    await montar();
+    await teclear('31/02/2026');
+    expect(campo().validity.customError).toBe(true);
+    await teclear('28/02/2026');
+    expect(campo().validity.customError).toBe(false);
+    /* Si la vista cambia de ficha, el texto a medias y su error se van con la anterior. */
+    await teclear('99');
+    expect(error()).toBeDefined();
+    fixture.componentInstance.valor.set('2026-05-01');
+    await asentar();
+    expect(campo().value).toBe('01/05/2026');
+    expect(error()).toBeUndefined();
+    expect(campo().validity.customError).toBe(false);
   });
 
   it('lo que no es una fecha se queda escrito, se explica y no cambia el valor; borrar el campo sí lo vacía', async () => {
@@ -96,8 +115,12 @@ describe('app-fecha', () => {
     expect(dia('2026-12-23').getAttribute('tabindex')).toBe('0');
     expect(document.activeElement).toBe(dia('2026-12-23'));
     expect(dia('2026-12-23').getAttribute('aria-label')).toBe('miércoles 23 de diciembre de 2026');
+    /* El cajón que lo contiene mira los `change` para preguntar antes de descartar. */
+    const cambios: Event[] = [];
+    (fixture.nativeElement as HTMLElement).addEventListener('change', e => cambios.push(e));
     dia('2026-12-30').click();
     await asentar();
+    expect(cambios).toHaveLength(1);
     expect(calendario()).toBeNull();
     expect(fixture.componentInstance.valor()).toBe('2026-12-30');
     expect(campo().value).toBe('30/12/2026');

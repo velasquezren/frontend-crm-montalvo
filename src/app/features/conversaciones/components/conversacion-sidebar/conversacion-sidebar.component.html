@@ -87,7 +87,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="edit-label">Fecha de Nac.</label>
-                  <app-fecha tope="pasado" ariaLabel="Fecha de nacimiento" [(value)]="state.editFechaNacimiento" />
+                  <app-fecha #nacimiento tope="pasado" ariaLabel="Fecha de nacimiento" [(value)]="state.editFechaNacimiento" />
                 </div>
                 <div>
                   <label class="edit-label">Lugar de Nac.</label>
@@ -150,6 +150,7 @@
             class="flex-1"
             variant="primary"
             [loading]="state.guardandoFicha()"
+            [disabled]="nacimiento.invalida()"
             (clicked)="state.guardarFicha()">
             Guardar cambios
           </app-button>

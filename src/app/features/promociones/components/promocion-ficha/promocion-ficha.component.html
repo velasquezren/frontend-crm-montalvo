@@ -320,7 +320,7 @@
         @if (hayCambios()) {
           <app-button variant="ghost" size="sm" [disabled]="guardando()" (clicked)="descartar()">Descartar</app-button>
         }
-        <app-button size="sm" icon="check" [disabled]="!hayCambios() || !!errorFormulario() || guardando()" [loading]="guardando()" (clicked)="guardar()">Guardar</app-button>
+        <app-button size="sm" icon="check" [disabled]="!hayCambios() || !!errorFormulario() || fechaInvalida() || guardando()" [loading]="guardando()" (clicked)="guardar()">Guardar</app-button>
       </div>
     </div>
   }

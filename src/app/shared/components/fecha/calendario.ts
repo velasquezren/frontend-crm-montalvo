@@ -66,16 +66,23 @@ export function deTexto(texto: string): string | null {
 }
 
 /**
- * Pone las barras mientras se teclea: `2312` → `23/12`, `23122026` → `23/12/2026`.
- * Solo si lo escrito son cifras seguidas; quien ya escribe sus separadores
- * (`3/1/2026`) no se toca.
+ * Pone las barras mientras se teclea: `231` → `23/1`, `23/122` → `23/12/2`.
+ *
+ * Se llama en cada pulsación, así que casi siempre recibe un texto que ya tiene
+ * barras: solo el ÚLTIMO tramo, el que se está escribiendo, se parte cuando
+ * se pasa de dos cifras (día o mes). Los anteriores no se tocan, para poder
+ * corregir en medio y para quien pone sus propias barras (`3/1/2026`). Importa
+ * en el teléfono: el teclado numérico no tiene «/».
  */
 export function enmascarar(tecleado: string): string {
-  if (!/^\d+$/.test(tecleado)) return tecleado;
-  const d = tecleado.slice(0, 8);
-  if (d.length <= 2) return d;
-  if (d.length <= 4) return `${d.slice(0, 2)}/${d.slice(2)}`;
-  return `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`;
+  if (!/^[\d/]+$/.test(tecleado)) return tecleado;
+  const tramos = tecleado.split('/');
+  while (tramos.length < 3 && tramos[tramos.length - 1].length > 2) {
+    const ultimo = tramos[tramos.length - 1];
+    tramos.splice(-1, 1, ultimo.slice(0, 2), ultimo.slice(2));
+  }
+  if (tramos.length === 3) tramos[2] = tramos[2].slice(0, 4);
+  return tramos.join('/');
 }
 
 export function sumarDias(iso: string, dias: number): string {

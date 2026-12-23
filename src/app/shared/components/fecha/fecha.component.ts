@@ -7,10 +7,12 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   inject,
   Injector,
   input,
+  linkedSignal,
   model,
   signal,
   TemplateRef,
@@ -275,11 +277,20 @@ export class FechaComponent {
   /** El día de la clínica al abrir la vista: «hoy» no depende del reloj ni la zona del navegador. */
   protected readonly hoy = fechaCivilClinica(new Date());
 
+  /* Si la vista cambia la fecha (abre otra ficha, quita los filtros), lo que
+     estuviera a medio escribir y su error se van con la anterior. */
   /** Lo que se está tecleando y aún no es la fecha. `null` = el campo enseña `value`. */
-  private readonly borrador = signal<string | null>(null);
-  private readonly invalido = signal<string | null>(null);
+  private readonly borrador = linkedSignal<string, string | null>({ source: this.value, computation: () => null });
+  private readonly problema = linkedSignal<string, string | null>({ source: this.value, computation: () => null });
+  /**
+   * Hay algo escrito que no es una fecha válida. `value` conserva la anterior
+   * —vaciarla haría que una promoción quedara sin fecha de fin—, así que quien
+   * guarda tiene que mirarlo: en un `<form>` lo impide el propio navegador
+   * (`setCustomValidity`); fuera, `[disabled]="fecha.invalida()"` en el botón.
+   */
+  readonly invalida = computed(() => this.problema() !== null);
   protected readonly texto = computed(() => this.borrador() ?? aTexto(this.value()));
-  protected readonly mensaje = computed(() => this.invalido() ?? this.error());
+  protected readonly mensaje = computed(() => this.problema() ?? this.error());
   protected readonly nombre = computed(() => this.label() || this.ariaLabel() || 'fecha');
 
   private readonly desde = computed(() => (this.tope() === 'futuro' && this.hoy > this.min() ? this.hoy : this.min()));
@@ -306,6 +317,7 @@ export class FechaComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.overlayRef?.dispose());
+    effect(() => { if (!this.invalida()) this.campo().nativeElement.setCustomValidity(''); });
   }
 
   protected permitido(iso: string): boolean {
@@ -317,8 +329,12 @@ export class FechaComponent {
   protected alTeclear(campo: HTMLInputElement): void {
     const enmascarado = enmascarar(campo.value);
     if (enmascarado !== campo.value) campo.value = enmascarado;
+    /* Una fecha completa y permitida vale ya, sin esperar a salir del campo: si
+       no, el botón de guardar seguía apagado y el primer clic se perdía. */
+    const iso = enmascarado.length === 10 ? deTexto(enmascarado) : null;
+    if (iso && this.permitido(iso)) return this.aceptar(iso);
     this.borrador.set(enmascarado);
-    this.invalido.set(null);
+    this.marcar(null);
   }
 
   /** Lo tecleado pasa a ser la fecha, si lo es. Si no, se queda escrito y se dice por qué no vale. */
@@ -327,15 +343,21 @@ export class FechaComponent {
     if (tecleado === null) return;
     if (!tecleado.trim()) return this.aceptar('');
     const iso = deTexto(tecleado);
-    if (!iso) return this.invalido.set('Escribe la fecha como 23/12/2026.');
-    if (!this.permitido(iso)) return this.invalido.set(this.fueraDeRango());
+    if (!iso) return this.marcar('Escribe la fecha como 23/12/2026.');
+    if (!this.permitido(iso)) return this.marcar(this.fueraDeRango());
     this.aceptar(iso);
   }
 
   private aceptar(iso: string): void {
     this.borrador.set(null);
-    this.invalido.set(null);
+    this.marcar(null);
     if (iso !== this.value()) this.value.set(iso);
+  }
+
+  /** El error y la validez nativa a la vez y en el acto: Enter envía el formulario sin esperar al repintado. */
+  private marcar(problema: string | null): void {
+    this.problema.set(problema);
+    this.campo().nativeElement.setCustomValidity(problema ?? '');
   }
 
   private fueraDeRango(): string {
@@ -393,6 +415,9 @@ export class FechaComponent {
 
   protected elegir(iso: string): void {
     this.aceptar(iso);
+    /* El calendario vive fuera del cajón: sin este `change`, elegir un día no
+       contaba como cambio y el cajón se cerraba sin preguntar. */
+    this.campo().nativeElement.dispatchEvent(new Event('change', { bubbles: true }));
     this.cerrar(true);
   }
 

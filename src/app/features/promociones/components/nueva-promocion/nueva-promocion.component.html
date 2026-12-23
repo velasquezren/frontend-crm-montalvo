@@ -3,8 +3,8 @@
     <app-input label="Título" placeholder="Ej. Control prenatal completo" [(value)]="titulo" />
     <app-input label="Resumen de una línea" placeholder="Ej. Tres controles con ecografía incluida" [(value)]="resumen" />
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <app-fecha label="Vale desde" [max]="vigenteHasta()" [(value)]="vigenteDesde" />
-      <app-fecha label="Hasta (opcional)" [min]="vigenteDesde()" [(value)]="vigenteHasta" />
+      <app-fecha #inicio label="Vale desde" [max]="vigenteHasta()" [(value)]="vigenteDesde" />
+      <app-fecha #fin label="Hasta (opcional)" [min]="vigenteDesde()" [(value)]="vigenteHasta" />
     </div>
     <p class="text-2xs text-text-muted leading-relaxed">
       Días de calendario de La Paz, incluidos los dos. Después vas a poder subir los banners, poner el precio y
@@ -17,7 +17,7 @@
       <app-icon [name]="falta() ? 'circle' : 'check-circle'" [size]="14" class="shrink-0" />
       <span>{{ falta() ?? 'Lista para crear' }}</span>
     </p>
-    <app-button variant="primary" size="sm" icon="plus" class="shrink-0" [disabled]="!!falta() || creando()" [loading]="creando()" (clicked)="crear()">
+    <app-button variant="primary" size="sm" icon="plus" class="shrink-0" [disabled]="!!falta() || inicio.invalida() || fin.invalida() || creando()" [loading]="creando()" (clicked)="crear()">
       Crear borrador
     </app-button>
   </div>

@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { esConflicto, mensajeDeError } from '../../../../core/api/http-error';
@@ -135,6 +135,9 @@ export class PromocionFichaComponent {
     const r = this.revision();
     return !!r && (r.error !== null || Object.keys(r.cambios ?? {}).length > 0);
   });
+  private readonly fechas = viewChildren(FechaComponent);
+  /** Una vigencia a medio escribir: el borrador conserva la anterior, así que no se guarda hasta corregirla. */
+  protected readonly fechaInvalida = computed(() => this.fechas().some(f => f.invalida()));
   protected readonly errorFormulario = computed(() => this.revision()?.error ?? null);
 
   protected readonly guardando = signal(false);

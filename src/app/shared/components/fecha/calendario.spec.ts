@@ -27,6 +27,17 @@ describe('calendario', () => {
     expect(enmascarar('3/1/2026')).toBe('3/1/2026');
   });
 
+  it('pulsación a pulsación, como en un teclado numérico sin «/», también al borrar y corregir', () => {
+    const teclear = (inicio: string, cifras: string) => [...cifras].reduce((texto, c) => enmascarar(texto + c), inicio);
+    expect(teclear('', '23122026')).toBe('23/12/2026');
+    expect(deTexto(teclear('', '05011987'))).toBe('1987-01-05');
+    /* Borró hasta «23/1» y siguió escribiendo. */
+    expect(teclear('23/1', '12026')).toBe('23/11/2026');
+    expect(teclear('23/12/', '2027')).toBe('23/12/2027');
+    /* Corregir un tramo anterior no empuja los siguientes. */
+    expect(enmascarar('3/12/2026')).toBe('3/12/2026');
+  });
+
   it('suma días y meses sobre el calendario: cruza año y no se sale del mes', () => {
     expect(sumarDias('2026-12-31', 1)).toBe('2027-01-01');
     expect(sumarDias('2026-03-01', -1)).toBe('2026-02-28');
