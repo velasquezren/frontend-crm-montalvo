@@ -178,7 +178,7 @@
                   [attr.aria-label]="'Abrir el chat de ' + (cliente | nombreCliente)">
                   <app-icon name="message-circle" [size]="14" />
                 </a>
-                <app-button variant="ghost" size="xs" [circle]="true" icon="copy" title="Copiar teléfono" [ariaLabel]="'Copiar teléfono de ' + (cliente | nombreCliente)" (clicked)="copiarTelefono($event, cliente.telefono)" />
+                <app-copiar variante="boton" [texto]="cliente.telefono" [que]="'teléfono de ' + (cliente | nombreCliente)" />
                 <app-button variant="ghost" size="xs" [circle]="true" icon="edit" title="Ver / editar ficha" [ariaLabel]="'Ver o editar la ficha de ' + (cliente | nombreCliente)" (clicked)="abrirEdicion(cliente, modalFicha)" />
               </div>
             </td>

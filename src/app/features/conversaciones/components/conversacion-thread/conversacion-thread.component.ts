@@ -27,7 +27,6 @@ import { ImageViewerComponent } from '../../../../shared/components/image-viewer
 import { WhatsAppMarkdownPipe } from '../../../../shared/pipes/whatsapp-markdown.pipe';
 import { sePuedeReenviar } from '../../reenvio-mensaje';
 import { ToastService } from '../../../../core/toast/toast.service';
-import { copiarAlPortapapeles } from '../../../../core/ui/portapapeles';
 import { generarIniciales } from '../../../../core/auth/user.model';
 import { envioSeReintentaSinRiesgo } from '../../clasificar-error-envio';
 import { explicacionErrorWhatsapp } from '../../error-whatsapp';
@@ -39,6 +38,7 @@ import { textoExtra } from '../../../../core/api/datos-extra';
 import { InicialesClientePipe, NombreClientePipe } from '../../../../shared/pipes/nombre-cliente.pipe';
 import { InteraccionPreviewComponent } from '../interaccion-preview/interaccion-preview.component';
 import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
+import { CopiarComponent } from '../../../../shared/components/copiar/copiar.component';
 
 
 /**
@@ -49,6 +49,7 @@ import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 @Component({
   selector: 'app-conversacion-thread',
   imports: [
+    CopiarComponent,
     AyudaDirective,
     AtencionHumanaComponent,
     PagoPromocionComponent,
@@ -238,10 +239,6 @@ export class ConversacionThreadComponent {
     return enlaceWhatsApp(telefono);
   }
 
-  protected async copiarTexto(texto: string, label: string): Promise<void> {
-    if (await copiarAlPortapapeles(texto)) this.toast.success(`${label} copiado al portapapeles.`);
-    else this.toast.error(`No se pudo copiar ${label.toLowerCase()}; selecciónalo y cópialo a mano.`);
-  }
 
   protected notaFijadaDe(cliente: { readonly datosExtra?: Record<string, unknown> | null }): string {
     return textoExtra(cliente?.datosExtra, 'notaFijada');

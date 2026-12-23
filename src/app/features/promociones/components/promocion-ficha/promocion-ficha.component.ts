@@ -5,7 +5,6 @@ import { RouterLink } from '@angular/router';
 import { esConflicto, mensajeDeError } from '../../../../core/api/http-error';
 import { paginaVacia, RespuestaPaginada } from '../../../../core/api/pagination.model';
 import { ToastService } from '../../../../core/toast/toast.service';
-import { copiarAlPortapapeles } from '../../../../core/ui/portapapeles';
 import { BadgeComponent } from '../../../../shared/components/badge/badge.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
@@ -37,6 +36,7 @@ import {
 } from '../../promocion.model';
 import { PromocionesService } from '../../promociones.service';
 import { FechaClinicaPipe } from '../../../../core/fechas/fecha-clinica.pipe';
+import { CopiarComponent } from '../../../../shared/components/copiar/copiar.component';
 
 /** El id de un anuncio de Meta: dígitos (a veces con `_`). Espejo de `ANUNCIO_ID` del backend. */
 const ANUNCIO_ID = /^[0-9_]{3,64}$/;
@@ -50,6 +50,7 @@ const ANUNCIO_ID = /^[0-9_]{3,64}$/;
 @Component({
   selector: 'app-promocion-ficha',
   imports: [
+    CopiarComponent,
     BadgeComponent,
     ButtonComponent,
     DrawerComponent,
@@ -329,10 +330,6 @@ export class PromocionFichaComponent {
     }
   }
 
-  protected async copiarMensaje(texto: string): Promise<void> {
-    if (await copiarAlPortapapeles(texto)) this.toast.success('Mensaje copiado.');
-    else this.toast.error('No se pudo copiar; selecciónalo y cópialo a mano.');
-  }
 
   /** La respuesta del servidor ya es la promoción entera: se pinta sin pedirla otra vez. */
   private actualizar(p: PromocionDetalle): void {

@@ -8,23 +8,7 @@
       title="Campañas"
       subtitle="Mensajes de Marketing por WhatsApp: a quién escribirle hoy, y qué logró cada envío." />
 
-    <nav class="crm-segmento crm-segmento-pestanas" role="tablist" appTablist aria-label="Secciones de campañas">
-      @for (t of tabs; track t.id) {
-        <button
-          type="button"
-          role="tab"
-          [attr.tabindex]="tabActiva() === t.id ? 0 : -1"
-          [attr.aria-selected]="tabActiva() === t.id"
-          [attr.aria-controls]="'panel-' + t.id"
-          [id]="'tab-' + t.id"
-          (click)="cambiarTab(t.id)"
-          class="crm-segmento-opcion"
-          [class.crm-segmento-opcion-activo]="tabActiva() === t.id">
-          <app-icon [name]="t.icon" [size]="14" />
-          <span>{{ t.label }}</span>
-        </button>
-      }
-    </nav>
+    <app-pestanas etiqueta="Secciones de campañas" [pestanas]="tabs" [activa]="tabActiva()" (elegir)="cambiarTab($event)" />
   </header>
 
   <!-- `@if` decide si la pestaña EXISTE (y pide sus datos); la clase decide si

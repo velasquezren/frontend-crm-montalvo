@@ -1,14 +1,14 @@
-import { TablistDirective } from '../../shared/directives/tablist.directive';
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
-import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
+import { IconName } from '../../shared/components/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { Campana } from './campana.model';
 import { CampanaAudienciaComponent } from './components/campana-audiencia/campana-audiencia.component';
 import { CampanasListaComponent } from './components/campanas-lista/campanas-lista.component';
+import { PestanasComponent } from '../../shared/components/pestanas/pestanas.component';
 
 export type TabCampanas = 'campanas' | 'audiencia';
 
@@ -46,7 +46,7 @@ export function tabCampanasDe(valor: string | null | undefined): TabCampanas {
  */
 @Component({
   selector: 'app-campanas-page',
-  imports: [TablistDirective, CampanaAudienciaComponent, CampanasListaComponent, IconComponent, PageHeaderComponent],
+  imports: [PestanasComponent, CampanaAudienciaComponent, CampanasListaComponent, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './campanas.page.html',
 })

@@ -1,4 +1,3 @@
-import { TablistDirective } from '../../shared/directives/tablist.directive';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { nombreMes } from '../../shared/models/meses';
 import { DecimalPipe } from '@angular/common';
@@ -66,6 +65,7 @@ import {
 import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { MedicoPorCodigo } from '../directorio/agenda-medicos.model';
 import { AgendaMedicosService } from '../directorio/agenda-medicos.service';
+import { PestanasComponent } from '../../shared/components/pestanas/pestanas.component';
 
 /** El código de FileMaker como lo compara el backend: sin espacios ni mayúsculas. */
 const claveDeCodigo = (codigo: string) => codigo.trim().toUpperCase();
@@ -114,7 +114,8 @@ export function pestanaServiciosDe(valor: string | null | undefined): Pestana {
 @Component({
   selector: 'app-servicios',
   imports: [
-    TablistDirective,
+    PestanasComponent,
+
     DecimalPipe,
     MonedaPipe,
     BadgeComponent,

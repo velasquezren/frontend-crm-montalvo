@@ -10,25 +10,7 @@
     </div>
 
     <!-- ── Barra de Pestañas Segmentadas ──────────────────────────────── -->
-    <nav class="crm-segmento crm-segmento-pestanas" role="tablist" appTablist aria-label="Secciones de finanzas">
-      @for (t of tabs; track t.id) {
-        <button
-          type="button"
-          role="tab"
-          [attr.tabindex]="tabActiva() === t.id ? 0 : -1"
-          [attr.aria-selected]="tabActiva() === t.id"
-          [attr.aria-controls]="'panel-' + t.id"
-          [id]="'tab-' + t.id"
-          (click)="cambiarTab(t.id)"
-          (mouseenter)="precargarTab(t.id)"
-          (focus)="precargarTab(t.id)"
-          class="crm-segmento-opcion"
-          [class.crm-segmento-opcion-activo]="tabActiva() === t.id">
-          <app-icon [name]="t.icon" [size]="14" />
-          <span>{{ t.label }}</span>
-        </button>
-      }
-    </nav>
+    <app-pestanas etiqueta="Secciones de finanzas" [pestanas]="tabs" [activa]="tabActiva()" (elegir)="cambiarTab($event)" (asomar)="precargarTab($event)" />
   </header>
 
   <!-- ── Vistas: se montan al visitarlas y se quedan montadas ──────────

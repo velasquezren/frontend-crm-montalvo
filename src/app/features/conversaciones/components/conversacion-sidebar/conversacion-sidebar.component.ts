@@ -42,6 +42,7 @@ import { ConversacionResumen, duenaDelChatLibre } from '../../conversacion.model
 import { InicialesClientePipe, NombreClientePipe } from '../../../../shared/pipes/nombre-cliente.pipe';
 import { ReservasPacienteComponent } from '../reservas-paciente/reservas-paciente.component';
 import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
+import { CopiarComponent } from '../../../../shared/components/copiar/copiar.component';
 
 type ClienteChat = ConversacionResumen['cliente'];
 
@@ -54,6 +55,7 @@ type ClienteChat = ConversacionResumen['cliente'];
 @Component({
   selector: 'app-conversacion-sidebar',
   imports: [
+    CopiarComponent,
     AyudaDirective,
     DatePipe,
     FormularioVentaComponent,

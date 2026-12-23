@@ -300,7 +300,7 @@
         <p class="text-2xs text-text-muted">Lo que la landing pone en el botón de WhatsApp. El código identifica la promoción en el chat.</p>
         <div class="flex items-center gap-2">
           <p class="flex-1 min-w-0 text-xs text-text-dark bg-bg-workspace border border-border rounded-xl px-3 py-2">{{ p.mensajeWhatsapp }}</p>
-          <app-button variant="ghost" size="xs" [circle]="true" icon="copy" ariaLabel="Copiar el mensaje" (clicked)="copiarMensaje(p.mensajeWhatsapp)" />
+          <app-copiar variante="boton" [texto]="p.mensajeWhatsapp" que="el mensaje" />
         </div>
       </section>
     }

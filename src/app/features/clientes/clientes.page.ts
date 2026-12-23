@@ -25,7 +25,6 @@ import {
   ThOrdenableComponent,
 } from '../../shared/components/table/th-ordenable.component';
 import { ToastService } from '../../core/toast/toast.service';
-import { copiarAlPortapapeles } from '../../core/ui/portapapeles';
 import {
   CATEGORIA_BADGE,
   CATEGORIA_ICONO,
@@ -51,6 +50,7 @@ import { InicialesClientePipe, NombreClientePipe } from '../../shared/pipes/nomb
 import { SelectComponent } from '../../shared/components/select/select.component';
 import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { AyudaDirective } from '../../shared/directives/ayuda.directive';
+import { CopiarComponent } from '../../shared/components/copiar/copiar.component';
 
 type FiltroCategoria = CategoriaCliente | 'TODOS';
 
@@ -64,6 +64,7 @@ type PestanaModal = 'EXPEDIENTE' | 'CONTACTO' | 'NOTAS';
 @Component({
   selector: 'app-clientes',
   imports: [
+    CopiarComponent,
     AyudaDirective,
     SelectComponent,
     InicialesClientePipe,
@@ -346,12 +347,6 @@ export class ClientesPage {
     }
   }
 
-  protected async copiarTelefono(event: MouseEvent, telefono: string | null): Promise<void> {
-    event.stopPropagation();
-    if (!telefono) return;
-    if (await copiarAlPortapapeles(telefono)) this.toast.success('Teléfono copiado al portapapeles.');
-    else this.toast.error('No se pudo copiar el teléfono.');
-  }
 
   protected cerrarEdicion(): void {
     this.modalEditarAbierto.set(false);

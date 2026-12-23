@@ -22,26 +22,7 @@
     }
   </div>
 
-  <nav subcabecera class="crm-segmento crm-segmento-pestanas crm-segmento-pestanas-compactas mt-4" role="tablist" appTablist aria-label="Partes de la ficha">
-    @for (p of pestanas(); track p.id) {
-      <button
-        type="button"
-        role="tab"
-        [attr.tabindex]="pestana() === p.id ? 0 : -1"
-        class="crm-segmento-opcion"
-        [id]="'ficha-tab-' + p.id"
-        [attr.aria-selected]="pestana() === p.id"
-        [attr.aria-controls]="'ficha-panel-' + p.id"
-        [class.crm-segmento-opcion-activo]="pestana() === p.id"
-        (click)="elegirPestana(p.id)">
-        <app-icon [name]="p.icono" [size]="14" />
-        <span>{{ p.etiqueta }}</span>
-        @if (pendiente(p.id)) {
-          <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span><span class="sr-only">(sin guardar)</span>
-        }
-      </button>
-    }
-  </nav>
+  <app-pestanas subcabecera class="mt-4" etiqueta="Partes de la ficha" prefijo="ficha-" [compactas]="true" [pestanas]="pestanasBarra()" [activa]="pestana()" (elegir)="elegirPestana($event)" />
 
   @if (detalle.isLoading() && !ficha()) {
     <div class="flex-1 p-5 flex flex-col gap-4">

@@ -9,7 +9,6 @@ import { generarIniciales } from '../../../../core/auth/user.model';
 import { ToastService } from '../../../../core/toast/toast.service';
 import { RealtimeService } from '../../../../core/realtime/realtime.service';
 import { AvatarComponent } from '../../../../shared/components/avatar/avatar.component';
-import { TablistDirective } from '../../../../shared/directives/tablist.directive';
 import { BadgeComponent } from '../../../../shared/components/badge/badge.component';
 import { BarraGuardadoComponent } from '../../../../shared/components/barra-guardado/barra-guardado.component';
 import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
@@ -35,6 +34,7 @@ import { AgendaMedicoDatosComponent } from '../agenda-medico-datos/agenda-medico
 import { AgendaMedicoServiciosComponent } from '../agenda-medico-servicios/agenda-medico-servicios.component';
 import { AgendaMedicoWhatsappComponent } from '../agenda-medico-whatsapp/agenda-medico-whatsapp.component';
 import { AgendaPresentacionWebComponent } from '../agenda-presentacion-web/agenda-presentacion-web.component';
+import { Pestana, PestanasComponent } from '../../../../shared/components/pestanas/pestanas.component';
 
 type Tarea = 'datos' | 'horario';
 export type PestanaFicha = 'datos' | 'horario' | 'web' | 'servicios' | 'whatsapp';
@@ -65,8 +65,9 @@ const PESTANA_WHATSAPP = { id: 'whatsapp', etiqueta: 'WhatsApp', icono: 'phone' 
 @Component({
   selector: 'app-agenda-medico-ficha',
   imports: [
+    PestanasComponent,
     BarraGuardadoComponent,
-    TablistDirective,
+
     AgendaHorarioGrillaComponent,
     AgendaMedicoAusenciasComponent,
     AgendaMedicoDatosComponent,
@@ -106,6 +107,9 @@ export class AgendaMedicoFichaComponent {
     /* Sin código de FileMaker no hay con qué buscarlo en el historial. */
     return this.ficha()?.medico.codigo ? [...PESTANAS, PESTANA_SERVICIOS, PESTANA_WHATSAPP] : [...PESTANAS, PESTANA_WHATSAPP];
   });
+  /** La barra: las mismas pestañas, con el punto de «sin guardar» en la que lo tenga. */
+  protected readonly pestanasBarra = computed<readonly Pestana<PestanaFicha>[]>(() =>
+    this.pestanas().map(p => ({ id: p.id, label: p.etiqueta, icon: p.icono, pendiente: this.pendiente(p.id) })));
   protected readonly pestana = linkedSignal(() => this.pestanaInicial());
   /** «WhatsApp» se monta al visitarla (y se queda): abrir una ficha no pide el teléfono si nadie lo mira. */
   private readonly whatsappVisitado = signal(false);

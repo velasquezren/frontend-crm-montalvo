@@ -1,4 +1,3 @@
-import { TablistDirective } from '../../shared/directives/tablist.directive';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, TemplateRef, viewChild, ViewContainerRef } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,12 +7,13 @@ import { map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { DialogService } from '../../shared/components/dialog/dialog.service';
-import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
+import { IconName } from '../../shared/components/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { AnunciosMetaComponent } from './components/anuncios-meta/anuncios-meta.component';
 import { NuevaPromocionComponent } from './components/nueva-promocion/nueva-promocion.component';
 import { PromocionesListaComponent } from './components/promociones-lista/promociones-lista.component';
 import { PromocionDetalle } from './promocion.model';
+import { PestanasComponent } from '../../shared/components/pestanas/pestanas.component';
 
 export type TabPromociones = 'promociones' | 'anuncios';
 
@@ -45,7 +45,7 @@ export function tabPromocionesDe(valor: string | null | undefined): TabPromocion
  */
 @Component({
   selector: 'app-promociones-page',
-  imports: [TablistDirective, AnunciosMetaComponent, ButtonComponent, IconComponent, NuevaPromocionComponent, PageHeaderComponent, PromocionesListaComponent],
+  imports: [PestanasComponent, AnunciosMetaComponent, ButtonComponent, NuevaPromocionComponent, PageHeaderComponent, PromocionesListaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './promociones.page.html',
 })

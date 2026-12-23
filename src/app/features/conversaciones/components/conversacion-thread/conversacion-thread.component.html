@@ -28,14 +28,7 @@
         <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
           @if (chat.cliente.telefono; as telefono) {
             <span class="text-2xs sm:text-xs text-text-muted leading-tight truncate max-w-[120px] sm:max-w-none">{{ telefono }}</span>
-            <button
-              type="button"
-              (click)="copiarTexto(telefono, 'Teléfono')"
-              class="relative crm-tactil text-text-muted hover:text-primary transition-colors cursor-pointer shrink-0"
-              title="Copiar número de teléfono"
-              aria-label="Copiar número de teléfono">
-              <app-icon name="copy" [size]="12" />
-            </button>
+            <app-copiar [texto]="telefono" que="teléfono" />
           } @else {
             <!-- Escribió con su nombre de usuario de WhatsApp sin dar su número:
                  el chat funciona igual; lo que no hay es a qué número llamar. -->
@@ -46,14 +39,7 @@
             <span class="crm-meta-clave text-2xs shrink-0" title="Código PAC en FileMaker">
               {{ chat.cliente.pac }}
             </span>
-            <button
-              type="button"
-              (click)="copiarTexto(chat.cliente.pac, 'Código PAC')"
-              class="relative crm-tactil text-text-muted hover:text-primary transition-colors cursor-pointer shrink-0"
-              title="Copiar código PAC"
-              aria-label="Copiar código PAC">
-              <app-icon name="copy" [size]="12" />
-            </button>
+            <app-copiar [texto]="chat.cliente.pac" que="código PAC" />
           }
         </div>
       </div>

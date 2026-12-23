@@ -1,4 +1,3 @@
-import { TablistDirective } from '../../shared/directives/tablist.directive';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,12 +10,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
-import { IconComponent } from '../../shared/components/icon/icon.component';
 import { DesempenoAgentesComponent } from './components/desempeno-agentes/desempeno-agentes.component';
 import { TipoCambioAdminComponent } from './components/tipo-cambio/tipo-cambio-admin.component';
 import { PlanillaComisionesPage } from '../planilla-comisiones/planilla-comisiones.page';
 import { AnaliticaPage } from '../analitica/analitica.page';
 import { ResumenAnualPage } from '../planilla-comisiones/resumen-anual.page';
+import { PestanasComponent } from '../../shared/components/pestanas/pestanas.component';
 
 export type TabFinanzas = 'liquidacion' | 'agentes' | 'analitica' | 'anual' | 'tipo-cambio';
 
@@ -70,9 +69,9 @@ const TABS: readonly TabConfig[] = [
 @Component({
   selector: 'app-finanzas',
   imports: [
-    TablistDirective,
+    PestanasComponent,
+
     PageHeaderComponent,
-    IconComponent,
     DesempenoAgentesComponent,
     TipoCambioAdminComponent,
     PlanillaComisionesPage,

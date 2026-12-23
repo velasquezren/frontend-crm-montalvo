@@ -42,23 +42,7 @@
 </div>
 
 <!-- ── Barra de Pestañas Segmentadas ──────────────────────────────── -->
-<nav class="crm-segmento crm-segmento-pestanas mb-5" role="tablist" appTablist aria-label="Secciones de historial de servicios">
-  @for (t of tabs; track t.id) {
-    <button
-      type="button"
-      role="tab"
-      [attr.tabindex]="pestana() === t.id ? 0 : -1"
-      [attr.aria-selected]="pestana() === t.id"
-      [attr.aria-controls]="'panel-' + t.id"
-      [id]="'tab-' + t.id"
-      (click)="setPestana(t.id)"
-      class="crm-segmento-opcion"
-      [class.crm-segmento-opcion-activo]="pestana() === t.id">
-      <app-icon [name]="t.icon" [size]="14" />
-      <span>{{ t.label }}</span>
-    </button>
-  }
-</nav>
+<app-pestanas class="mb-5" etiqueta="Secciones de historial de servicios" [pestanas]="tabs" [activa]="pestana()" (elegir)="setPestana($event)" />
 
 <!-- ══════════════ CUERPO DE PESTAÑAS ══════════════
      `@if (estaMontada(...))` monta el componente en su primera visita;

@@ -186,14 +186,7 @@
                    fuera del texto en vez de dentro de la cápsula. -->
               <span class="inline-flex items-center gap-1" title="Código PAC (FileMaker)">
                 <span class="crm-meta-clave text-2xs">{{ codigo }}</span>
-                <button
-                  type="button"
-                  (click)="copiarTexto(codigo, 'Código PAC')"
-                  class="relative crm-tactil text-text-muted hover:text-primary transition-colors cursor-pointer"
-                  title="Copiar PAC"
-                  aria-label="Copiar código PAC">
-                  <app-icon name="copy" [size]="11" />
-                </button>
+                <app-copiar [texto]="codigo" que="código PAC" [tamano]="11" />
               </span>
             }
           </div>
@@ -291,7 +284,7 @@
                   <span class="text-xs text-text-muted shrink-0">C.I.:</span>
                   <span class="text-xs font-medium text-text-dark truncate">{{ chat.cliente.ci }}</span>
                 </div>
-                <app-button variant="ghost" size="xs" [circle]="true" icon="copy" title="Copiar C.I." ariaLabel="Copiar C.I." (clicked)="copiarTexto(chat.cliente.ci!, 'C.I.')" />
+                <app-copiar variante="boton" [texto]="chat.cliente.ci" que="C.I." />
               </div>
             }
             @if (chat.cliente.email) {
@@ -301,7 +294,7 @@
                   <span class="text-xs text-text-muted shrink-0">Email:</span>
                   <span class="text-xs font-medium text-text-dark truncate">{{ chat.cliente.email }}</span>
                 </div>
-                <app-button variant="ghost" size="xs" [circle]="true" icon="copy" title="Copiar email" ariaLabel="Copiar email" (clicked)="copiarTexto(chat.cliente.email!, 'Email')" />
+                <app-copiar variante="boton" [texto]="chat.cliente.email" que="email" />
               </div>
             }
           </div>

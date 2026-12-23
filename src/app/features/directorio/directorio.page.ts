@@ -1,4 +1,3 @@
-import { TablistDirective } from '../../shared/directives/tablist.directive';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,10 +6,11 @@ import { map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { puedeEditarAgendaClinica } from '../../core/auth/roles';
 import { ButtonComponent } from '../../shared/components/button/button.component';
-import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
+import { IconName } from '../../shared/components/icon/icon.component';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { AgendaEspecialidadesComponent } from './components/agenda-especialidades/agenda-especialidades.component';
 import { AgendaMedicosListaComponent } from './components/agenda-medicos-lista/agenda-medicos-lista.component';
+import { PestanasComponent } from '../../shared/components/pestanas/pestanas.component';
 
 export type TabDirectorio = 'medicos' | 'especialidades';
 
@@ -34,7 +34,7 @@ export function tabDirectorioDe(valor: string | null | undefined): TabDirectorio
  */
 @Component({
   selector: 'app-directorio-page',
-  imports: [TablistDirective, AgendaEspecialidadesComponent, AgendaMedicosListaComponent, ButtonComponent, IconComponent, PageHeaderComponent],
+  imports: [PestanasComponent, AgendaEspecialidadesComponent, AgendaMedicosListaComponent, ButtonComponent, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './directorio.page.html',
 })
