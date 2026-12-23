@@ -11,7 +11,7 @@ import { RealtimeService } from '../../../../core/realtime/realtime.service';
 import { AvatarComponent } from '../../../../shared/components/avatar/avatar.component';
 import { TablistDirective } from '../../../../shared/directives/tablist.directive';
 import { BadgeComponent } from '../../../../shared/components/badge/badge.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { BarraGuardadoComponent } from '../../../../shared/components/barra-guardado/barra-guardado.component';
 import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
 import { ErrorCargaComponent } from '../../../../shared/components/error-carga/error-carga.component';
 import { IconComponent, IconName } from '../../../../shared/components/icon/icon.component';
@@ -65,6 +65,7 @@ const PESTANA_WHATSAPP = { id: 'whatsapp', etiqueta: 'WhatsApp', icono: 'phone' 
 @Component({
   selector: 'app-agenda-medico-ficha',
   imports: [
+    BarraGuardadoComponent,
     TablistDirective,
     AgendaHorarioGrillaComponent,
     AgendaMedicoAusenciasComponent,
@@ -74,7 +75,7 @@ const PESTANA_WHATSAPP = { id: 'whatsapp', etiqueta: 'WhatsApp', icono: 'phone' 
     AgendaPresentacionWebComponent,
     AvatarComponent,
     BadgeComponent,
-    ButtonComponent,
+
     DrawerComponent,
     ErrorCargaComponent,
     IconComponent,

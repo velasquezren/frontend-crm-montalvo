@@ -60,6 +60,11 @@ describe('vacaciones y ausencias del médico', () => {
     montar([]);
     const cambiadas = vi.fn();
     fixture.componentInstance.cambiadas.subscribe(cambiadas);
+    /* El formulario se abre al pedirlo: hasta entonces solo está el botón, arriba. */
+    expect(fechas()).toHaveLength(0);
+    boton('Añadir ausencia')!.click();
+    await asentar();
+    expect(boton('Añadir ausencia')).toBeUndefined();
     const [desde, hasta] = fechas();
     await escribir(desde, '2099-11-21');
     await escribir(hasta, '2099-11-10');
@@ -77,7 +82,9 @@ describe('vacaciones y ausencias del médico', () => {
     await asentar();
     expect(cambiadas).toHaveBeenCalledWith([VACACIONES]);
     expect(texto()).toContain('Ya tiene 3 citas y 1 reserva');
-    expect(fechas()[0].value).toBe('');
+    /* Guardada: el formulario se cierra y vuelve el botón de añadir otra. */
+    expect(fechas()).toHaveLength(0);
+    expect(boton('Añadir ausencia')).toBeDefined();
   });
 
   it('quitar dice de qué fechas es y deja la lista que devuelve el servidor', async () => {

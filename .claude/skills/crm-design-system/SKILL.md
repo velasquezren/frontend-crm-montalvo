@@ -125,6 +125,22 @@ pulsado un control. El `title` del navegador no existe en táctil. Se conserva
 algo recortado; `verificar-ui` rechaza un `title` de más de 60 caracteres. Una
 explicación larga con título es `<app-info-hint>`.
 
+## Guardar siempre a la vista
+
+En un cajón o un modal, la acción que guarda vive en un **pie fijo**: el cuerpo
+se desplaza (`flex-1 overflow-y-auto`) y el pie no (`shrink-0`, o el slot
+`[pie]` de `<app-modal>`). El botón principal va a la derecha, con su verbo y
+objeto («Guardar horario»), y «Cancelar»/«Deshacer» a su izquierda en `ghost`.
+
+- **Formulario que crea algo** (nuevo médico, nueva venta): pie con «Cancelar» y
+  la acción, apagada hasta que el formulario sea válido.
+- **Ficha que se edita en el sitio** (pestañas del médico): `<app-barra-guardado>`,
+  presente desde que se abre. No se pinta «solo si hay cambios»: quien busca
+  dónde se guarda tiene que encontrarlo antes de tocar nada.
+- **Algo que se guarda solo, fila a fila** (una ausencia, un acceso): un botón
+  junto al título abre un formulario corto con su propio «Guardar» principal,
+  que se cierra al guardar. No comparte la barra de la pestaña.
+
 ## Confirmar antes de lo que no se deshace
 
 Borrar, anular o descartar cambios se pregunta con `DialogService.confirmar()`
@@ -235,6 +251,7 @@ que el contenido real, la página salta al cargar (CLS) y se siente barata. Ver
 | Card | `<app-card>` | `padding` (sm/md/lg), `hoverable` |
 | Drawer | `<app-drawer>` | `ancho` (sm/md/lg/xl/ancho), `alto` (pantalla/contenido), `titulo`, `subtitulo`, `icono`, `etiqueta` · `(cerrar)` · slots `[cabecera]` (fila del título) y `[subcabecera]` (bloque a todo el ancho) — **el único cajón lateral**; se abre con `DialogService.abrirCajon()` |
 | Modal | `<app-modal>` | `titulo` (requerido), `subtitulo`, `icono`, `critico`, `ancho` (sm/md/lg) · `(cerrar)` · slot `[pie]` para los botones (derecha). El marco único de toda ventana emergente centrada; se abre con `DialogService.openTemplate()`. **Ninguna vista arma el marco a mano** (`animate-modal-pop` + relleno propio): había trece distintos |
+| Barra de guardado | `<app-barra-guardado>` | `cambios` (requerido), `error`, `guardando`, `ocupado`, `accion`, `icono`, `sinCambios` · `(guardar)`, `(deshacer)` · proyecta el texto de «hay cambios». El pie de una pestaña o ficha que se edita en el sitio: **siempre visible**, apagado sin cambios. Va como último hijo de la columna, tras el bloque `flex-1 overflow-y-auto`. Nunca una barra que solo aparece al haber cambios. |
 | Confirmación | `<app-confirmacion>` | `titulo`, `mensaje`, `accion`, `cancelar`, `peligrosa` · `(resuelta)`. No se escribe en una plantilla: se abre con `DialogService.confirmar()`, que recibe esos mismos campos y devuelve `Promise<boolean>`. Sustituye a `window.confirm` |
 | KpiCard | `<app-kpi-card>` | `label`, `valor` (requeridos; número → lo formatea el átomo), `icon`, `tono` (primary/secondary/neutral/critical), `tonoValor`, `destacado`, `compacto`, `pie`, `pieIcono` + contenido proyectado |
 | Avatar | `<app-avatar>` | `initials` (requerido), `size`, `variant` (light/solid), `imageUrl`, `nombre` |

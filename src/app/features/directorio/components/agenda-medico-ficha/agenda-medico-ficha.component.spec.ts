@@ -88,9 +88,14 @@ describe('ficha de un médico de la agenda', () => {
     await montar('RECEPCION');
     expect(casilla('Lunes 09:00').getAttribute('aria-pressed')).toBe('true');
     expect(casilla('Martes 09:30').getAttribute('aria-pressed')).toBe('false');
+    /* El botón de guardar está desde el principio, apagado: en una laptop, una
+       barra que solo aparecía al tocar algo se leía como «no hay dónde guardar». */
+    expect(boton('Guardar horario')!.disabled).toBe(true);
+    expect(boton('Deshacer')).toBeUndefined();
     casilla('Lunes 09:00').click();
     casilla('Martes 09:30').click();
     await asentar();
+    expect(boton('Guardar horario')!.disabled).toBe(false);
     boton('Guardar horario')!.click();
     await asentar();
     const pedido = http.expectOne(r => r.url.endsWith('/agenda/medicos/7/horario'));
@@ -99,7 +104,7 @@ describe('ficha de un médico de la agenda', () => {
     pedido.flush(ficha('bbbbbbbbbbbbbbbb', []));
     await asentar();
     expect(toast.success).toHaveBeenCalled();
-    expect(boton('Guardar horario')).toBeUndefined();
+    expect(boton('Guardar horario')!.disabled).toBe(true);
   });
 
   it('si otra persona guardó antes (409), lo dice y ofrece ver lo último', async () => {

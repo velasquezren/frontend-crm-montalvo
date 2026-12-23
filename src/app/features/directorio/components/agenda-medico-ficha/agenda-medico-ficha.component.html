@@ -72,14 +72,16 @@
           <span>Se guarda en la agenda de la clínica: lo ven al instante la reserva web y FileMaker. N.º {{ f.medico.id }} en la agenda.</span>
         </p>
       </div>
-      @if (puedeEditar() && hayCambiosDatos()) {
-        <div class="shrink-0 border-t border-border bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-text-dark" role="status">{{ errorDatos() ?? 'Cambios sin guardar en los datos.' }}</span>
-          <div class="flex gap-2">
-            <app-button variant="ghost" size="sm" [disabled]="ocupado() !== null" (clicked)="deshacerDatos()">Deshacer</app-button>
-            <app-button size="sm" icon="check" [disabled]="!!errorDatos() || ocupado() !== null" [loading]="ocupado() === 'datos'" (clicked)="guardarDatos()">Guardar datos</app-button>
-          </div>
-        </div>
+      <!-- Siempre a la vista: apagada mientras no haya nada que guardar. -->
+      @if (puedeEditar()) {
+        <app-barra-guardado
+          accion="Guardar datos"
+          [cambios]="hayCambiosDatos()"
+          [error]="errorDatos()"
+          [guardando]="ocupado() === 'datos'"
+          [ocupado]="ocupado() !== null"
+          (guardar)="guardarDatos()"
+          (deshacer)="deshacerDatos()">Cambios sin guardar en los datos.</app-barra-guardado>
       }
     </div>
 
@@ -131,14 +133,18 @@
           [disabled]="ocupado() !== null"
           [(encendidas)]="encendidas" />
       </div>
-      @if (puedeEditarHorario() && hayCambiosHorario()) {
-        <div class="shrink-0 border-t border-border bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-text-muted" role="status">Apagar una casilla no anula citas ya agendadas: revísalas en <a class="crm-enlace" routerLink="/reservas" (click)="cerrar.emit()">Reservas</a>.</span>
-          <div class="flex gap-2">
-            <app-button variant="ghost" size="sm" [disabled]="ocupado() !== null" (clicked)="deshacerHorario()">Deshacer</app-button>
-            <app-button size="sm" icon="calendar-check" [disabled]="ocupado() !== null" [loading]="ocupado() === 'horario'" (clicked)="guardarHorario()">Guardar horario</app-button>
-          </div>
-        </div>
+      <!-- Siempre a la vista. Las vacaciones se guardan arriba, cada una por
+           separado; esta barra es solo de las casillas. -->
+      @if (puedeEditarHorario()) {
+        <app-barra-guardado
+          accion="Guardar horario"
+          icono="calendar-check"
+          sinCambios="Sin cambios en las casillas del horario."
+          [cambios]="hayCambiosHorario()"
+          [guardando]="ocupado() === 'horario'"
+          [ocupado]="ocupado() !== null"
+          (guardar)="guardarHorario()"
+          (deshacer)="deshacerHorario()">Apagar una casilla no anula citas ya agendadas: revísalas en <a class="crm-enlace" routerLink="/reservas" (click)="cerrar.emit()">Reservas</a>.</app-barra-guardado>
       }
     </div>
 

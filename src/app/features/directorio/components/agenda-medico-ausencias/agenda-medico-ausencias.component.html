@@ -1,10 +1,20 @@
 <section class="flex flex-col gap-3" aria-labelledby="ausencias-titulo">
-  <div class="flex flex-col gap-0.5">
-    <h3 id="ausencias-titulo" class="text-sm font-semibold text-text-dark">Vacaciones y ausencias</h3>
-    <p class="text-xs text-text-muted">
-      Esos días no se ofrecen en la web, en el WhatsApp ni en «Cupos», y el asistente avisa cuándo vuelve.
-      Las citas ya agendadas no se mueven.
-    </p>
+  <!-- El botón de añadir va junto al título, arriba: en una laptop el
+       formulario abierto quedaba a media pantalla y su «Guardar» bajo el
+       pliegue. Ahora se abre al pedirlo y el botón de guardar es el principal. -->
+  <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+    <div class="flex-1 min-w-0 basis-56 flex flex-col gap-0.5">
+      <h3 id="ausencias-titulo" class="text-sm font-semibold text-text-dark">Vacaciones y ausencias</h3>
+      <p class="text-xs text-text-muted">
+        Esos días no se ofrecen en la web, en el WhatsApp ni en «Cupos», y el asistente avisa cuándo vuelve.
+        Las citas ya agendadas no se mueven.
+      </p>
+    </div>
+    @if (editable() && !abierto()) {
+      <app-button class="ausencia-anadir shrink-0" variant="secondary" size="sm" icon="plus" [disabled]="ocupado() !== null" (clicked)="abrir()">
+        Añadir ausencia
+      </app-button>
+    }
   </div>
 
   @if (lista().length > 0) {
@@ -47,23 +57,29 @@
     <p class="text-xs text-text-muted">{{ nombre() }} no tiene vacaciones ni ausencias cargadas.</p>
   }
 
-  @if (editable()) {
-    <div class="flex flex-col gap-3 rounded-2xl bg-bg-workspace border border-border p-3">
+  @if (editable() && abierto()) {
+    <form
+      #formulario
+      class="flex flex-col gap-3 rounded-2xl bg-bg-workspace border border-border p-3 scroll-mt-4"
+      aria-label="Nueva ausencia"
+      (submit)="$event.preventDefault(); agregar()">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <app-input type="date" label="Primer día sin atender" [(value)]="desde" [disabled]="ocupado() !== null" />
         <app-input type="date" label="Último día sin atender" [(value)]="hasta" [disabled]="ocupado() !== null" />
       </div>
       <app-input label="Motivo que se le dice a la paciente" placeholder="Vacaciones, congreso" [(value)]="motivo" [disabled]="ocupado() !== null" />
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="flex-1 min-w-0 text-xs text-text-muted" role="status">{{ falta() ?? 'Sin detalles personales: lo lee la paciente.' }}</span>
-        <app-button
-          variant="secondary"
-          size="sm"
-          icon="plus"
-          [disabled]="!!falta() || ocupado() !== null"
-          [loading]="ocupado() === 'agregar'"
-          (clicked)="agregar()">Guardar ausencia</app-button>
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span class="flex-1 min-w-0 basis-40 text-xs text-text-muted" role="status">{{ falta() ?? 'Sin detalles personales: lo lee la paciente.' }}</span>
+        <div class="flex gap-2 shrink-0">
+          <app-button variant="ghost" size="sm" [disabled]="ocupado() !== null" (clicked)="cancelar()">Cancelar</app-button>
+          <app-button
+            type="submit"
+            size="sm"
+            icon="check"
+            [disabled]="!!falta() || ocupado() !== null"
+            [loading]="ocupado() === 'agregar'">Guardar ausencia</app-button>
+        </div>
       </div>
-    </div>
+    </form>
   }
 </section>

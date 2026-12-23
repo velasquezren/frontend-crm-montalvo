@@ -7,6 +7,7 @@ import { paginaVacia, RespuestaPaginada } from '../../../../core/api/pagination.
 import { generarIniciales } from '../../../../core/auth/user.model';
 import { ToastService } from '../../../../core/toast/toast.service';
 import { BadgeComponent } from '../../../../shared/components/badge/badge.component';
+import { BarraGuardadoComponent } from '../../../../shared/components/barra-guardado/barra-guardado.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { FilterChipComponent } from '../../../../shared/components/filter-chip/filter-chip.component';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
@@ -49,7 +50,7 @@ export const LARGO_BIOGRAFIA = 3000;
  */
 @Component({
   selector: 'app-agenda-presentacion-web',
-  imports: [BadgeComponent, ButtonComponent, FilterChipComponent, IconComponent, InputComponent, MonedaPipe],
+  imports: [BarraGuardadoComponent, BadgeComponent, ButtonComponent, FilterChipComponent, IconComponent, InputComponent, MonedaPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './agenda-presentacion-web.component.html',
   host: { class: 'flex-1 min-h-0 flex flex-col' },

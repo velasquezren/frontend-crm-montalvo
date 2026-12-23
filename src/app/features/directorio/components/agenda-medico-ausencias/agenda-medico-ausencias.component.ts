@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import {
+  afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, linkedSignal, output, signal,
+  viewChild,
+} from '@angular/core';
 
 import { mensajeDeError } from '../../../../core/api/http-error';
 import { FechaCivilPipe } from '../../../../core/fechas/fecha-civil.pipe';
@@ -18,7 +21,9 @@ import { AgendaMedicosService } from '../../agenda-medicos.service';
  * citas y reservas tiene esos días, para que recepción las reprograme.
  *
  * Cada gesto se guarda solo (sin borrador ni versión): es una fila que se
- * agrega o se quita, y el servidor devuelve la lista nueva.
+ * agrega o se quita, y el servidor devuelve la lista nueva. Por eso no usa la
+ * barra de guardado de la pestaña: «Añadir ausencia» abre el formulario y su
+ * «Guardar ausencia» la guarda en el momento.
  */
 @Component({
   selector: 'app-agenda-medico-ausencias',
@@ -41,6 +46,10 @@ export class AgendaMedicoAusenciasComponent {
   protected readonly desde = signal('');
   protected readonly hasta = signal('');
   protected readonly motivo = signal('Vacaciones');
+  /** El formulario de una ausencia nueva: cerrado hasta que se pide. */
+  protected readonly abierto = signal(false);
+  private readonly formulario = viewChild<ElementRef<HTMLFormElement>>('formulario');
+  private readonly injector = inject(Injector);
   /** 'agregar' o el id de la que se está quitando. */
   protected readonly ocupado = signal<string | null>(null);
   protected readonly textoPendientes = textoPendientes;
@@ -54,6 +63,22 @@ export class AgendaMedicoAusenciasComponent {
     return null;
   });
 
+  /** Abre el formulario, lo deja a la vista y pone el cursor en la primera fecha. */
+  protected abrir(): void {
+    this.abierto.set(true);
+    afterNextRender(() => {
+      const formulario = this.formulario()?.nativeElement;
+      formulario?.scrollIntoView?.({ block: 'nearest' });
+      formulario?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    }, { injector: this.injector });
+  }
+
+  protected cancelar(): void {
+    this.abierto.set(false);
+    this.desde.set('');
+    this.hasta.set('');
+  }
+
   protected async agregar(): Promise<void> {
     if (this.falta() || this.ocupado()) return;
     this.ocupado.set('agregar');
@@ -61,8 +86,7 @@ export class AgendaMedicoAusenciasComponent {
       const motivo = this.motivo().trim();
       const r = await this.servicio.agregarAusencia(this.id(), { desde: this.desde(), hasta: this.hasta(), ...(motivo ? { motivoPublico: motivo } : {}) });
       this.aplicar(r.ausencias);
-      this.desde.set('');
-      this.hasta.set('');
+      this.cancelar();
       this.toast.success('Esos días ya no se ofrecen para reservar.', 'Ausencia guardada');
     } catch (err) {
       this.toast.error(mensajeDeError(err, 'No se pudo guardar la ausencia.'), 'Error');

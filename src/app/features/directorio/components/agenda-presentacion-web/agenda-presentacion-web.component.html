@@ -137,14 +137,15 @@
     </section>
   </div>
 
-  @if (editable() && hayCambios()) {
-    <div class="shrink-0 border-t border-border bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-      <span class="text-xs text-text-dark" role="status">{{ errorTexto() ?? 'Cambios sin guardar en la ficha web.' }}</span>
-      <div class="flex gap-2">
-        <app-button variant="ghost" size="sm" [disabled]="!!ocupado()" (clicked)="deshacer()">Deshacer</app-button>
-        <app-button size="sm" icon="check" [disabled]="!!errorTexto() || !!ocupado()" [loading]="ocupado() === 'texto'" (clicked)="guardarTexto()">Guardar</app-button>
-      </div>
-    </div>
+  @if (editable()) {
+    <app-barra-guardado
+      accion="Guardar ficha web"
+      [cambios]="hayCambios()"
+      [error]="errorTexto()"
+      [guardando]="ocupado() === 'texto'"
+      [ocupado]="!!ocupado()"
+      (guardar)="guardarTexto()"
+      (deshacer)="deshacer()">Cambios sin guardar en la ficha web.</app-barra-guardado>
   }
 } @else {
   <!-- ── Sin ficha web todavía ─────────────────────────────────────── -->
