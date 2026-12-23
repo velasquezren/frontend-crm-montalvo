@@ -288,10 +288,7 @@
           <app-input label="Empresa / ocupación" placeholder="Ej. YPFB / Abogada" [(value)]="editEmpresa" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <app-input
-            label="Fecha de nacimiento"
-            type="date"
-            [(value)]="editFechaNacimiento" />
+          <app-fecha label="Fecha de nacimiento" tope="pasado" [(value)]="editFechaNacimiento" />
           <app-input label="Lugar de nacimiento" placeholder="Ej. Santa Cruz" [(value)]="editLugarNacimiento" />
         </div>
         <div class="space-y-1">
@@ -539,10 +536,7 @@
               </span>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <app-input
-                  label="Fecha de nacimiento"
-                  type="date"
-                  [(value)]="editFechaNacimiento" />
+                <app-fecha label="Fecha de nacimiento" tope="pasado" [(value)]="editFechaNacimiento" />
                 <app-input label="Lugar de nacimiento" placeholder="Ej. Santa Cruz" [(value)]="editLugarNacimiento" />
                 <app-input label="Empresa / ocupación" placeholder="Ej. YPFB / Abogado" [(value)]="editEmpresa" />
               </div>

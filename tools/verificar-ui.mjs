@@ -73,6 +73,10 @@ export function revisarPlantilla(texto, archivo = 'plantilla.html') {
         if (tituloNativo.length > 60 && !node.name.startsWith('app-empty') && !node.name.startsWith('app-page') && !node.name.startsWith('app-error')) {
           reportar('ayuda-solo-raton', 'Una explicación en `title` solo se ve con el ratón: usa appAyuda (o <app-info-hint> si es larga).');
         }
+        /* El calendario del navegador cambia de aspecto, idioma y formato en cada equipo. */
+        if ((node.name === 'input' || node.name === 'app-input') && atributo('type')?.value === 'date' && !archivo.includes('shared/components/')) {
+          reportar('fecha-nativa', 'Una fecha es <app-fecha> (o <app-rango-fechas> si son dos): no `type="date"`.');
+        }
         /* La nota en caja tiene una clase: armada a mano acabó con ocho rellenos distintos. */
         if (/(?:^|\s)rounded-xl(?:\s|$)/.test(clases) && /(?:^|\s)bg-(?:bg-light|critical-bg)(?:\s|$)/.test(clases)
           && /(?:^|\s)px-3(?:\.5)?(?:\s|$)/.test(clases) && /(?:^|\s)py-2(?:\.5)?(?:\s|$)/.test(clases)

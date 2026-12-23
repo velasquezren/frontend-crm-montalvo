@@ -221,11 +221,13 @@
 
   /* Utilidad global: oculta la barra de scroll pero mantiene el scroll
      (para filtros/chips que se deslizan horizontal en móvil sin barra fea). */
-  .scrollbar-hide {
+  .scrollbar-hide,
+  .crm-chips {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  .scrollbar-hide::-webkit-scrollbar {
+  .scrollbar-hide::-webkit-scrollbar,
+  .crm-chips::-webkit-scrollbar {
     display: none;
   }
 
@@ -321,29 +323,6 @@
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.crm-chips::-webkit-scrollbar {
-  display: none;
-}
-
-/* El globo de `appAyuda` (shared/directives/ayuda.directive.ts): oscuro y
-   pequeño, para no confundirse con un panel ni con un aviso. No recibe el
-   puntero: es una etiqueta, no algo que se pueda tocar. */
-.crm-ayuda {
-  display: block;
-  max-width: min(18rem, calc(100vw - 16px));
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: var(--color-text-dark);
-  color: var(--color-background);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-  box-shadow: var(--shadow-subtle);
-  pointer-events: none;
-  overflow-wrap: anywhere;
 }
 
 /* Objetivo táctil mínimo (WCAG 2.2, 2.5.8: 24×24 px) para un botón de solo
@@ -657,29 +636,6 @@ tr:hover .celda-sticky {
   line-height: 1.4;
   color: var(--color-primary);
   background: var(--color-bg-light);
-}
-
-/* ==========================================================================
-   Medalla de posición sobre un avatar — ranking de ejecutivas (Dashboard)
-   ========================================================================== */
-
-/* Geometría y posición acá; el COLOR lo sigue poniendo `rankBadge.colorClass`
-   desde el .ts, porque la jerarquía #1/#2/#3 se lee por intensidad del verde de
-   marca y no por oro/plata/bronce — la paleta excluye ámbar y gris a propósito
-   (CRM_MANIFESTO.md §3.4). Separar las dos cosas deja el porqué en el .ts, que
-   es donde está escrito, y saca la forma del HTML. */
-.crm-medalla {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  padding: 0 4px;
-  border-radius: 9999px;
-  border-width: 1px;
-  border-style: solid;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.5;
-  box-shadow: var(--shadow-subtle);
 }
 
 /* ==========================================================================

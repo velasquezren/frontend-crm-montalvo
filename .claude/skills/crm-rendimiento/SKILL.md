@@ -171,6 +171,15 @@ algo, no subir el 440.
 framework, pero **−5,6 kB transferidos**; inicial 435,16 kB / 108,30 kB. Quedan
 ~4,8 kB hasta el ERROR: **lo próximo que crezca obliga a recortar** (candidatos:
 lo que el shell importa de forma ansiosa), no a tocar el aviso otra vez.
+2026-12-23: el inicial llegó a 438,05 kB (aviso) tras sumar componentes
+compartidos y dos vistas de administración. El JS inicial es casi todo framework
+(el propio son ~18 kB, 5 de ellos las rutas): lo que había crecido era
+`styles.css`, 81,34 kB. Se recortó ahí —una clase sin uso (`.crm-medalla`), el
+globo de `appAyuda` a los estilos de su componente y una regla compartida— y
+quedó en **437,51 kB / 108,94 kB**. Regla que sale de esto: **un estilo que solo
+usa un componente va en ese componente**; `styles.css` es para lo que comparten
+varias plantillas. Cargar en diferido el diálogo de confirmación se probó y no
+ahorra nada (sus dependencias ya están en el inicial).
 
 Para un cambio que afecta a una vista concreta, compara además el tamaño de su
 *lazy chunk* en la misma tabla. **Esa cifra puede importar más que el total

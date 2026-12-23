@@ -14,6 +14,7 @@ import { LoadingSkeletonComponent } from '../../shared/components/loading-skelet
 import { SwitchComponent } from '../../shared/components/switch/switch.component';
 import { CobroEditable, ESTADO_COBRO, GuardarCobro } from './cobro-linea.model';
 import { LineasWhatsappService } from './lineas-whatsapp.service';
+import { FechaComponent } from '../../shared/components/fecha/fecha.component';
 
 function formulario(c: CobroEditable | undefined): GuardarCobro {
   const cobro = c?.cobro;
@@ -34,7 +35,7 @@ function formulario(c: CobroEditable | undefined): GuardarCobro {
 @Component({
   selector: 'app-cobro-linea-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BadgeComponent, ButtonComponent, DrawerComponent, ErrorCargaComponent, IconComponent, InputComponent, LoadingSkeletonComponent, SwitchComponent],
+  imports: [FechaComponent, BadgeComponent, ButtonComponent, DrawerComponent, ErrorCargaComponent, IconComponent, InputComponent, LoadingSkeletonComponent, SwitchComponent],
   templateUrl: './cobro-linea-editor.component.html',
 })
 export class CobroLineaEditorComponent {

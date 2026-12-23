@@ -67,6 +67,7 @@ import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { AgenteResumen } from '../../shared/models/agente';
 import { ConversacionesService } from '../conversaciones/conversaciones.service';
 import { AyudaDirective } from '../../shared/directives/ayuda.directive';
+import { RangoFechasComponent } from '../../shared/components/fecha/rango-fechas.component';
 
 type FiltroVenta = EstadoVenta | 'TODAS';
 
@@ -210,6 +211,7 @@ function calcularRangoFechas(
 @Component({
   selector: 'app-ventas',
   imports: [
+    RangoFechasComponent,
     AyudaDirective,
     InicialesClientePipe,
     NombreClientePipe,

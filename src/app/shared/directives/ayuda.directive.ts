@@ -10,8 +10,27 @@ const VISIBLE_TACTIL_MS = 4000;
 @Component({
   selector: 'app-ayuda-globo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'crm-ayuda', role: 'tooltip', '[id]': 'id()' },
+  host: { role: 'tooltip', '[id]': 'id()' },
   template: '{{ texto() }}',
+  /* Oscuro y pequeño, para no confundirse con un panel ni con un aviso. No
+     recibe el puntero: es una etiqueta, no algo que se pueda tocar. Vive aquí
+     y no en `styles.css`: solo lo necesita quien muestra una ayuda, no el arranque. */
+  styles: `
+    :host {
+      display: block;
+      max-width: min(18rem, calc(100vw - 16px));
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--color-text-dark);
+      color: var(--color-background);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      box-shadow: var(--shadow-subtle);
+      pointer-events: none;
+      overflow-wrap: anywhere;
+    }
+  `,
 })
 export class AyudaGloboComponent {
   readonly texto = input('');

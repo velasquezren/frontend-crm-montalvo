@@ -181,18 +181,7 @@
     <!-- Rango Libre Personalizado (si está activo) -->
     @if (presetPeriodo() === 'PERSONALIZADO') {
       <div class="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-wrap items-center gap-3 p-3 rounded-xl bg-bg-workspace border border-border text-xs">
-        <div class="w-full sm:w-44">
-          <app-input
-            type="date"
-            label="Desde"
-            [(value)]="fechaDesdePersonalizada" />
-        </div>
-        <div class="w-full sm:w-44">
-          <app-input
-            type="date"
-            label="Hasta"
-            [(value)]="fechaHastaPersonalizada" />
-        </div>
+        <app-rango-fechas class="w-full sm:col-span-2 md:w-96" [(desde)]="fechaDesdePersonalizada" [(hasta)]="fechaHastaPersonalizada" />
         <p class="text-xs text-text-muted sm:self-end sm:pb-2.5">
           Filtro sobre la fecha exacta de registro de venta.
         </p>

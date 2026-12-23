@@ -148,8 +148,8 @@
           (valueChange)="editar('condiciones', $event)" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <app-input type="date" label="Vale desde" [disabled]="!p.puedeEditar" [value]="b.vigenteDesde" (valueChange)="editar('vigenteDesde', $event)" />
-          <app-input type="date" label="Hasta (vacío = sin fecha de fin)" [disabled]="!p.puedeEditar" [value]="b.vigenteHasta" (valueChange)="editar('vigenteHasta', $event)" />
+          <app-fecha label="Vale desde" [max]="b.vigenteHasta" [disabled]="!p.puedeEditar" [value]="b.vigenteDesde" (valueChange)="editar('vigenteDesde', $event)" />
+          <app-fecha label="Hasta (vacío = sin fecha de fin)" [min]="b.vigenteDesde" [disabled]="!p.puedeEditar" [value]="b.vigenteHasta" (valueChange)="editar('vigenteHasta', $event)" />
         </div>
 
         <app-select label="Especialidad" ariaLabel="Especialidad de la promoción" [disabled]="!p.puedeEditar" [value]="b.especialidadId" (valueChange)="editar('especialidadId', $event)">

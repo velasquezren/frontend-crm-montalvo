@@ -9,6 +9,7 @@ import { InputComponent } from '../../../../shared/components/input/input.compon
 import { fechaCivilClinica } from '../../../../core/fechas/zona-clinica';
 import { PromocionDetalle } from '../../promocion.model';
 import { PromocionesService } from '../../promociones.service';
+import { FechaComponent } from '../../../../shared/components/fecha/fecha.component';
 
 /**
  * «Nueva promoción»: lo mínimo para que exista como borrador. Lo demás
@@ -16,7 +17,7 @@ import { PromocionesService } from '../../promociones.service';
  */
 @Component({
   selector: 'app-nueva-promocion',
-  imports: [ButtonComponent, DrawerComponent, IconComponent, InputComponent],
+  imports: [FechaComponent, ButtonComponent, DrawerComponent, IconComponent, InputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nueva-promocion.component.html',
 })

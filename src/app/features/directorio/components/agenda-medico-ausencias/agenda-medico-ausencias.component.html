@@ -63,10 +63,13 @@
       class="flex flex-col gap-3 rounded-2xl bg-bg-workspace border border-border p-3 scroll-mt-4"
       aria-label="Nueva ausencia"
       (submit)="$event.preventDefault(); agregar()">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <app-input type="date" label="Primer día sin atender" [(value)]="desde" [disabled]="ocupado() !== null" />
-        <app-input type="date" label="Último día sin atender" [(value)]="hasta" [disabled]="ocupado() !== null" />
-      </div>
+      <app-rango-fechas
+        etiquetaDesde="Primer día sin atender"
+        etiquetaHasta="Último día sin atender"
+        tope="futuro"
+        [disabled]="ocupado() !== null"
+        [(desde)]="desde"
+        [(hasta)]="hasta" />
       <app-input label="Motivo que se le dice a la paciente" placeholder="Vacaciones, congreso" [(value)]="motivo" [disabled]="ocupado() !== null" />
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <span class="flex-1 min-w-0 basis-40 text-xs text-text-muted" role="status">{{ falta() ?? 'Sin detalles personales: lo lee la paciente.' }}</span>

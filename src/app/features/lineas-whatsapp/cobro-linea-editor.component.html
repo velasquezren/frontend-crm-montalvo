@@ -38,7 +38,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <app-input label="Banco" placeholder="Ej.: Banco BCP…" [value]="borrador().banco" (valueChange)="cambiar({ banco: $event })" />
-        <app-input type="date" label="Vence el (opcional)" [value]="borrador().venceEl ?? ''" (valueChange)="cambiar({ venceEl: $event })" />
+        <app-fecha label="Vence el (opcional)" [value]="borrador().venceEl ?? ''" (valueChange)="cambiar({ venceEl: $event })" />
       </div>
       <app-input
         label="A nombre de"

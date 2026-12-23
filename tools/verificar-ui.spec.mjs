@@ -155,3 +155,9 @@ test('la nota en caja usa crm-aviso, no fondo y relleno a mano', () => {
   assert.deepEqual(revisarPlantilla('<p class="rounded-xl bg-critical-bg px-3.5 py-2.5 text-xs">Nota</p>').map(p => p.regla), ['aviso-a-mano']);
   assert.deepEqual(revisarPlantilla('<p class="crm-aviso crm-aviso-critico mt-3 text-sm">Nota</p><li class="rounded-xl border border-border bg-bg-light px-3 py-2.5">Fila</li>'), []);
 });
+
+test('una fecha usa app-fecha, no el calendario del navegador', () => {
+  assert.deepEqual(revisarPlantilla('<app-input type="date" label="Desde" />').map(p => p.regla), ['fecha-nativa']);
+  assert.deepEqual(revisarPlantilla('<input type="date" aria-label="Desde">').map(p => p.regla), ['fecha-nativa']);
+  assert.deepEqual(revisarPlantilla('<app-fecha label="Desde" /><app-input type="datetime-local" label="Empieza" />'), []);
+});

@@ -51,6 +51,7 @@ import { SelectComponent } from '../../shared/components/select/select.component
 import { valorOVacio } from '../../core/api/valor-o-vacio';
 import { AyudaDirective } from '../../shared/directives/ayuda.directive';
 import { CopiarComponent } from '../../shared/components/copiar/copiar.component';
+import { FechaComponent } from '../../shared/components/fecha/fecha.component';
 
 type FiltroCategoria = CategoriaCliente | 'TODOS';
 
@@ -64,6 +65,7 @@ type PestanaModal = 'EXPEDIENTE' | 'CONTACTO' | 'NOTAS';
 @Component({
   selector: 'app-clientes',
   imports: [
+    FechaComponent,
     CopiarComponent,
     AyudaDirective,
     SelectComponent,

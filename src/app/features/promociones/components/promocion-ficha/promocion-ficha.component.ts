@@ -37,6 +37,7 @@ import {
 import { PromocionesService } from '../../promociones.service';
 import { FechaClinicaPipe } from '../../../../core/fechas/fecha-clinica.pipe';
 import { CopiarComponent } from '../../../../shared/components/copiar/copiar.component';
+import { FechaComponent } from '../../../../shared/components/fecha/fecha.component';
 
 /** El id de un anuncio de Meta: dígitos (a veces con `_`). Espejo de `ANUNCIO_ID` del backend. */
 const ANUNCIO_ID = /^[0-9_]{3,64}$/;
@@ -50,6 +51,7 @@ const ANUNCIO_ID = /^[0-9_]{3,64}$/;
 @Component({
   selector: 'app-promocion-ficha',
   imports: [
+    FechaComponent,
     CopiarComponent,
     BadgeComponent,
     ButtonComponent,

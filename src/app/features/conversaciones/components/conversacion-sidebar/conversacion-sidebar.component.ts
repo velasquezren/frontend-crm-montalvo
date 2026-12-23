@@ -43,6 +43,7 @@ import { InicialesClientePipe, NombreClientePipe } from '../../../../shared/pipe
 import { ReservasPacienteComponent } from '../reservas-paciente/reservas-paciente.component';
 import { AyudaDirective } from '../../../../shared/directives/ayuda.directive';
 import { CopiarComponent } from '../../../../shared/components/copiar/copiar.component';
+import { FechaComponent } from '../../../../shared/components/fecha/fecha.component';
 
 type ClienteChat = ConversacionResumen['cliente'];
 
@@ -55,6 +56,7 @@ type ClienteChat = ConversacionResumen['cliente'];
 @Component({
   selector: 'app-conversacion-sidebar',
   imports: [
+    FechaComponent,
     CopiarComponent,
     AyudaDirective,
     DatePipe,

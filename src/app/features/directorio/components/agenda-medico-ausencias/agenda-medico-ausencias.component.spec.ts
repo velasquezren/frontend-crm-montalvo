@@ -31,10 +31,12 @@ describe('vacaciones y ausencias del médico', () => {
   const raiz = () => fixture.nativeElement as HTMLElement;
   const texto = () => raiz().textContent ?? '';
   const boton = (t: string) => Array.from(raiz().querySelectorAll('button')).find(b => b.textContent?.includes(t));
-  const fechas = () => Array.from(raiz().querySelectorAll<HTMLInputElement>('input[type="date"]'));
+  const fechas = () => Array.from(raiz().querySelectorAll<HTMLInputElement>('app-fecha input'));
+  /** Teclea un día (`AAAA-MM-DD`) como lo haría la recepcionista, `dd/mm/aaaa`, y sale del campo. */
   async function escribir(campo: HTMLInputElement, valor: string) {
-    campo.value = valor;
+    campo.value = valor.split('-').reverse().join('/');
     campo.dispatchEvent(new Event('input', { bubbles: true }));
+    campo.dispatchEvent(new Event('blur'));
     await asentar();
   }
   afterEach(() => { fixture?.destroy(); http.verify(); vi.clearAllMocks(); });
@@ -68,7 +70,8 @@ describe('vacaciones y ausencias del médico', () => {
     const [desde, hasta] = fechas();
     await escribir(desde, '2099-11-21');
     await escribir(hasta, '2099-11-10');
-    expect(texto()).toContain('El último día es anterior al primero');
+    /* El rango al revés ya no llega a guardarse: el propio campo lo rechaza y dice por qué. */
+    expect(texto()).toContain('No puede ser anterior al 21/11/2099');
     expect(boton('Guardar ausencia')!.disabled).toBe(true);
 
     await escribir(desde, '2099-11-10');

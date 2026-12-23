@@ -12,6 +12,7 @@ import { IconComponent } from '../../../../shared/components/icon/icon.component
 import { InputComponent } from '../../../../shared/components/input/input.component';
 import { AusenciaAgenda, textoPendientes } from '../../agenda-medicos.model';
 import { AgendaMedicosService } from '../../agenda-medicos.service';
+import { RangoFechasComponent } from '../../../../shared/components/fecha/rango-fechas.component';
 
 /**
  * Vacaciones y ausencias de un médico de la agenda (docs/agenda.md del backend).
@@ -27,7 +28,7 @@ import { AgendaMedicosService } from '../../agenda-medicos.service';
  */
 @Component({
   selector: 'app-agenda-medico-ausencias',
-  imports: [ButtonComponent, FechaCivilPipe, IconComponent, InputComponent],
+  imports: [RangoFechasComponent, ButtonComponent, FechaCivilPipe, IconComponent, InputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './agenda-medico-ausencias.component.html',
 })

@@ -87,8 +87,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="edit-label">Fecha de Nac.</label>
-                  <app-input type="date" [(value)]="state.editFechaNacimiento" 
-  ariaLabel="Fecha de Nac." />
+                  <app-fecha tope="pasado" ariaLabel="Fecha de nacimiento" [(value)]="state.editFechaNacimiento" />
                 </div>
                 <div>
                   <label class="edit-label">Lugar de Nac.</label>
