@@ -58,7 +58,7 @@
   <!-- Filtros rápidos por Categoría. El número es el total de la categoría
        (del servidor, `resumen`), no lo que deja la búsqueda: avisa antes de
        pulsar que un chip va a vaciar la tabla (crm-design-system, «Filtros»). -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" role="group" aria-label="Filtrar por categoría">
+  <div class="crm-chips pb-1 sm:pb-0" role="group" aria-label="Filtrar por categoría">
     @for (cat of filtros; track cat) {
       <app-filter-chip
         [active]="filtro() === cat"
@@ -307,19 +307,12 @@
             </div>
           }
         </div>
-        <div class="space-y-1">
-          <label for="crear-notas" class="block text-xs font-semibold text-text-muted">Notas internas</label>
-          <textarea
-            id="crear-notas"
-            #txtCrearNotas
-            [value]="editNotas()"
-            (input)="editNotas.set(txtCrearNotas.value)"
-            rows="2"
-            placeholder="Observaciones iniciales, acuerdos, canal por donde conoció la clínica…"
-            class="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-text-dark
-                   transition outline-none resize-y placeholder:text-text-muted
-                   focus:border-primary focus:ring-2 focus:ring-primary/10"></textarea>
-        </div>
+        <app-input
+          [multiline]="true"
+          [rows]="2"
+          label="Notas internas"
+          placeholder="Observaciones iniciales, acuerdos, canal por donde conoció la clínica…"
+          [(value)]="editNotas" />
       </div>
 
       </div>
@@ -389,7 +382,7 @@
            mismos tres iconos del menú lateral (Conversaciones, Ventas,
            Actividades) y ya se leen sin etiqueta. -->
       <div subcabecera class="flex items-center justify-between gap-3 mt-4 pt-2 border-t border-border/60">
-        <nav class="flex gap-2 min-w-0 overflow-x-auto">
+        <nav class="flex gap-2 min-w-0 overflow-x-auto scrollbar-hide">
           @for (p of pestanasFicha; track p.id) {
             <button
               type="button"
@@ -554,19 +547,12 @@
                 <app-input label="Empresa / ocupación" placeholder="Ej. YPFB / Abogado" [(value)]="editEmpresa" />
               </div>
 
-              <div class="space-y-1">
-                <label for="ficha-notas" class="block text-xs font-semibold text-text-muted">Notas internas de seguimiento</label>
-                <textarea
-                  id="ficha-notas"
-                  #txtEditNotas
-                  [value]="editNotas()"
-                  (input)="editNotas.set(txtEditNotas.value)"
-                  rows="3"
-                  placeholder="Preferencias, acuerdos acordados, observaciones del paciente…"
-                  class="w-full px-3 py-2 rounded-xl border border-border bg-white text-xs text-text-dark
-                         transition outline-none resize-y placeholder:text-text-muted
-                         focus:border-primary focus:ring-2 focus:ring-primary/10"></textarea>
-              </div>
+              <app-input
+                [multiline]="true"
+                [rows]="3"
+                label="Notas internas de seguimiento"
+                placeholder="Preferencias, acuerdos acordados, observaciones del paciente…"
+                [(value)]="editNotas" />
 
               <div class="space-y-1">
                 <app-input

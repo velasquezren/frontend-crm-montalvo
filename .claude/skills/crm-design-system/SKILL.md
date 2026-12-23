@@ -125,6 +125,20 @@ pulsado un control. El `title` del navegador no existe en táctil. Se conserva
 algo recortado; `verificar-ui` rechaza un `title` de más de 60 caracteres. Una
 explicación larga con título es `<app-info-hint>`.
 
+## Notas en caja y filas que se deslizan
+
+- **Nota en caja**: `class="crm-aviso"` (neutra) o `crm-aviso crm-aviso-critico`
+  (lo que impide seguir o no se deshace). Fija fondo, radio y relleno; el tamaño
+  del texto (`text-xs`/`text-sm`) y el `role` los pone la plantilla.
+  `verificar-ui` rechaza la caja armada a mano (`aviso-a-mano`).
+- **Fila de chips o pestañas** que no cabe en el teléfono: `class="crm-chips"`.
+  Se desliza en horizontal sin barra visible.
+- **Barras de desplazamiento**: finas y del color del borde en todos los
+  navegadores (`styles.css`). El área de trabajo reserva su sitio
+  (`scrollbar-gutter: stable`) para que el contenido no se corra al cambiar de vista.
+- **Texto largo en un formulario**: `<app-input [multiline]="true">`, no un
+  `<textarea>` con clases propias.
+
 ## Guardar siempre a la vista
 
 En un cajón o un modal, la acción que guarda vive en un **pie fijo**: el cuerpo

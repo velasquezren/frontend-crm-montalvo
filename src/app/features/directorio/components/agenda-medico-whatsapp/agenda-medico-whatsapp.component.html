@@ -37,7 +37,7 @@
             <app-button variant="secondary" size="sm" icon="trash" [disabled]="ocupado() !== null" (clicked)="confirmando.set(true)">Quitar acceso</app-button>
           </div>
         } @else {
-          <div role="alert" class="rounded-xl bg-bg-light px-3 py-2.5 flex flex-col gap-2">
+          <div role="alert" class="crm-aviso flex flex-col gap-2">
             <p class="text-xs text-text-dark">Ese número dejará de ver la agenda desde su próximo mensaje. Puedes volver a autorizarlo cuando quieras.</p>
             <div class="flex gap-2">
               <app-button variant="ghost" size="sm" [disabled]="ocupado() !== null" (clicked)="confirmando.set(false)">Cancelar</app-button>
@@ -73,7 +73,7 @@
         </form>
       </section>
     } @else {
-      <p class="text-xs text-text-dark bg-bg-light rounded-xl px-3 py-2">Este médico no está activo en la agenda: no se le puede autorizar un número.</p>
+      <p class="crm-aviso text-xs text-text-dark">Este médico no está activo en la agenda: no se le puede autorizar un número.</p>
     }
 
     <section class="rounded-2xl bg-bg-workspace border border-border px-4 py-3 flex flex-col gap-2" aria-labelledby="wa-reglas">

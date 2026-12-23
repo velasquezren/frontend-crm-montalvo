@@ -28,7 +28,7 @@
       <app-error-carga que="los días libres de la agenda" (reintentar)="dias.reload()" />
     } @else {
       @for (a of ausencias(); track a.desde) {
-        <p class="flex items-start gap-2 text-sm text-text-dark bg-bg-light rounded-xl px-3 py-2" role="status">
+        <p class="crm-aviso flex items-start gap-2 text-sm text-text-dark" role="status">
           <app-icon name="calendar" [size]="16" class="shrink-0 mt-0.5" />
           <span>No atiende del {{ fechaCorta(a.desde) }} al {{ fechaCorta(a.hasta) }}@if (a.motivo) { ({{ a.motivo }})}; vuelve el {{ fechaCorta(a.vuelve) }}.</span>
         </p>

@@ -22,7 +22,7 @@
     <section class="flex flex-col gap-3" aria-labelledby="caja-numeros">
       <h3 id="caja-numeros" class="text-sm font-semibold text-text-dark">Números de caja <span class="text-text-muted font-normal tabular-nums">({{ d.numeros.length }} de {{ d.maximo }})</span></h3>
       @if (d.numeros.length === 0) {
-        <p class="text-xs text-text-muted bg-bg-light rounded-xl px-3 py-2">Todavía no hay números: agrega el de cada persona de caja.</p>
+        <p class="crm-aviso text-xs text-text-muted">Todavía no hay números: agrega el de cada persona de caja.</p>
       } @else {
         <ul class="flex flex-col divide-y divide-border rounded-2xl border border-border">
           @for (n of d.numeros; track n.id) {
@@ -38,7 +38,7 @@
                 }
               </div>
               @if (confirmando() === n.id) {
-                <div role="alert" class="rounded-xl bg-bg-light px-3 py-2.5 flex flex-col gap-2">
+                <div role="alert" class="crm-aviso flex flex-col gap-2">
                   <p class="text-xs text-text-dark">{{ n.nombre }} dejará de recibir los avisos desde el próximo comprobante.</p>
                   <div class="flex gap-2">
                     <app-button variant="ghost" size="sm" [disabled]="ocupado() !== null" (clicked)="confirmando.set(null)">Cancelar</app-button>

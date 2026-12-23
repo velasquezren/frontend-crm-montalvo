@@ -43,17 +43,17 @@ import { ListaAvisosLineasComponent } from './lista-avisos-lineas.component';
       <!-- El interruptor de la línea no sirve si el navegador tiene bloqueadas
            las notificaciones: se dice aquí y no se deja adivinar. -->
       @if (!notificaciones.soportado) {
-        <p class="rounded-xl bg-bg-light px-3 py-2.5 text-sm text-text-dark">
+        <p class="crm-aviso text-sm text-text-dark">
           Este navegador no muestra notificaciones. En iPhone, añade el CRM a la pantalla de
           inicio (Compartir → «Añadir a pantalla de inicio») y ábrelo desde ahí.
         </p>
       } @else if (notificaciones.permiso() === 'default') {
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-bg-light px-3 py-2.5">
+        <div class="crm-aviso flex flex-wrap items-center justify-between gap-3">
           <p class="text-sm text-text-dark">Este dispositivo todavía no tiene las notificaciones activadas.</p>
           <app-button size="sm" variant="secondary" icon="bell" (clicked)="activarEnEsteDispositivo()">Activar</app-button>
         </div>
       } @else if (notificaciones.permiso() === 'denied') {
-        <p class="rounded-xl bg-bg-light px-3 py-2.5 text-sm text-text-dark">
+        <p class="crm-aviso text-sm text-text-dark">
           Este navegador tiene las notificaciones bloqueadas. Actívalas en los ajustes del sitio
           para que te lleguen los avisos.
         </p>

@@ -78,6 +78,9 @@
   grid-area: workspace;
   min-width: 0;
   overflow-y: auto;
+  /* Reserva el sitio de la barra aunque la página no desplace: si no, al pasar
+     de una vista corta a una larga todo el contenido se corría unos píxeles. */
+  scrollbar-gutter: stable;
 }
 
 /* ═══════════════════════════════════════════════════════════════

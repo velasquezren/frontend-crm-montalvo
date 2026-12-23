@@ -3,7 +3,7 @@
      ══════════════════════════════════════════════════════════════════════ -->
 <div class="flex flex-col gap-4">
   <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-    <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" role="group" aria-label="Filtrar por estado">
+    <div class="crm-chips pb-1 lg:pb-0" role="group" aria-label="Filtrar por estado">
       @for (f of filtrosEstado; track f.etiqueta) {
         <app-filter-chip size="sm" [active]="estado() === f.valor" [count]="cuenta(f.valor)" (clicked)="filtrarEstado(f.valor)">{{ f.etiqueta }}</app-filter-chip>
       }

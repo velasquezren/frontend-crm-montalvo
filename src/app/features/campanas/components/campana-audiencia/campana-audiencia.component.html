@@ -7,7 +7,7 @@
 
 <!-- ── Quiénes: categorías, plazo y conversación ─────────────────────── -->
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-  <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" role="group" aria-label="Categorías de la audiencia">
+  <div class="crm-chips pb-1 lg:pb-0" role="group" aria-label="Categorías de la audiencia">
     @for (cat of categoriasDisponibles; track cat) {
       <app-filter-chip [active]="estaElegida(cat)" (clicked)="alternarCategoria(cat)">
         {{ categoriaLabel[cat] }}

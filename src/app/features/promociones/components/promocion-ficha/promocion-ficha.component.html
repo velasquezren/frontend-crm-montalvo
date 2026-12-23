@@ -22,7 +22,7 @@
         </div>
 
         @if (p.estado === 'BORRADOR' && p.motivoDevolucion) {
-          <p role="alert" class="text-xs text-text-dark bg-critical-bg rounded-xl px-3 py-2">
+          <p role="alert" class="crm-aviso crm-aviso-critico text-xs text-text-dark">
             La devolvieron: {{ p.motivoDevolucion }}
           </p>
         }

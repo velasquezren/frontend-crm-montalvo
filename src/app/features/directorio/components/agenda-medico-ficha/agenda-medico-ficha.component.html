@@ -53,7 +53,7 @@
     <div class="flex-1 p-5"><app-error-carga que="la ficha del médico" (reintentar)="detalle.reload()" /></div>
   } @else if (ficha(); as f) {
     @if (conflicto()) {
-      <p role="alert" class="shrink-0 mx-5 mt-4 text-xs text-text-dark bg-critical-bg rounded-xl px-3 py-2">
+      <p role="alert" class="crm-aviso crm-aviso-critico shrink-0 mx-5 mt-4 text-xs text-text-dark">
         Otra persona cambió este médico mientras lo editabas.
         <button type="button" class="crm-enlace" (click)="recargar()">Ver lo último y descartar lo mío</button>
       </p>
@@ -96,7 +96,7 @@
           </p>
         </div>
         @if (f.sincronizacionHorario?.origen === 'FILEMAKER') {
-          <div class="text-sm text-text-dark bg-bg-light rounded-xl px-3 py-2" role="status">
+          <div class="crm-aviso text-sm text-text-dark" role="status">
             <p class="font-medium">Horario gestionado en FileMaker</p>
             @if (horarioDesactualizado()) {
               <p class="text-xs text-text-muted">Llegó una actualización. Se mostrará al terminar los cambios pendientes de esta ficha.</p>
@@ -115,7 +115,7 @@
           </div>
         }
         @if (puedeEditarHorario() && sinCodigo()) {
-          <p class="text-xs text-text-dark bg-bg-light rounded-xl px-3 py-2">
+          <p class="crm-aviso text-xs text-text-dark">
             Este médico no tiene código de FileMaker: se pueden apagar casillas, pero no encender horas nuevas.
           </p>
         }

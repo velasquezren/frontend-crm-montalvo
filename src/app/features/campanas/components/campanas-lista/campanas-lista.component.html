@@ -103,7 +103,7 @@
             </p>
           }
           @if (c.estado === 'PAUSADA' && c.motivoPausa) {
-            <p role="alert" class="text-xs text-text-dark bg-critical-bg rounded-xl px-3 py-2">
+            <p role="alert" class="crm-aviso crm-aviso-critico text-xs text-text-dark">
               La pausó el sistema: {{ c.motivoPausa }} Corrige eso y reanúdala; nadie quedó sin su turno.
             </p>
           }
@@ -154,7 +154,7 @@
         </p>
 
         <section class="flex flex-col gap-3">
-          <div class="flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filtrar pacientes por estado">
+          <div class="crm-chips" role="group" aria-label="Filtrar pacientes por estado">
             @for (e of filtrosDestinatario; track e) {
               <app-filter-chip size="sm" [active]="filtroDestinatario() === e" (clicked)="filtroDestinatario.set(e)">
                 {{ e ? estadoDestinatario[e] : 'Todas' }}

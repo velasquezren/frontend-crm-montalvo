@@ -35,7 +35,7 @@
   <!-- Cada chip cuenta el total de su pestaña, no lo que queda al combinarlo
        con la búsqueda: un número que cambia mientras escribes no sirve para
        decidir (crm-design-system, «Filtros»). -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" role="group" aria-label="Estado de los informes">
+  <div class="crm-chips pb-1 sm:pb-0" role="group" aria-label="Estado de los informes">
     @for (pestana of pestanas; track pestana) {
       <app-filter-chip [active]="estado() === pestana" [count]="contadores()[pestana]" (clicked)="cambiarEstado(pestana)">
         {{ textos[pestana].etiqueta }}
@@ -49,7 +49,7 @@
        una pestaña cortada en silencio se lee como «no hay más».
        `hasValue()` primero: con el portal caído `value()` LANZA y se llevaba la
        pantalla entera, incluido el «Reintentar» de abajo. -->
-  <p class="mb-4 rounded-xl bg-bg-light px-3 py-2.5 text-sm text-text-dark" role="status">
+  <p class="crm-aviso mb-4 text-sm text-text-dark" role="status">
     Hay más informes vigentes sin abrir de los que la cola puede mostrar a la vez. Usa la búsqueda para encontrar uno concreto.
   </p>
 }
@@ -246,7 +246,7 @@
     @if (candidato(); as c) {
       @let fila = c.fila;
       @if (problemaDeEntrega(fila); as problema) {
-        <p class="text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+        <p class="crm-aviso text-sm text-text-dark">
           El intento anterior falló. {{ problema }} Reenvía cuando hayas revisado la causa.
         </p>
       }
@@ -258,7 +258,7 @@
         @if (fila.aviso?.otroDestinatario; as otro) {
           <!-- Desde esta pantalla el aviso va siempre a la ficha del paciente:
                si el anterior fue a otro WhatsApp, que no sorprenda el cambio. -->
-          <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+          <p class="crm-aviso mt-3 text-sm text-text-dark">
             El aviso anterior salió de FileMaker al WhatsApp de <strong>{{ otro.nombre }}</strong>.
             Este irá al número del paciente; para volver a usar aquel, envíalo desde FileMaker.
           </p>
@@ -266,7 +266,7 @@
         @if (fila.vinculo === 'CI') {
           <!-- El PAC es único en los dos sistemas; el CI se teclea a mano en
                cada uno. Por eso con CI se pide mirar el nombre antes. -->
-          <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+          <p class="crm-aviso mt-3 text-sm text-text-dark">
             Se reconoció por el CI {{ fila.pacientePortal.ci }}. En el portal figura como
             <strong>{{ fila.pacientePortal.nombre }}</strong>: confirma que es la misma persona.
           </p>
@@ -299,7 +299,7 @@
       <p class="text-sm text-text-muted">Cambiarás el teléfono de la ficha del paciente en todo el CRM. Los próximos mensajes usarán este número; no es un destino temporal para una prueba.</p>
       <p class="mt-2 text-sm text-text-dark">Guardar no envía ni reenvía el informe. Confirma con el paciente que este es su número de WhatsApp.</p>
       @if (ficha.avisoPrevio) {
-        <p class="mt-3 text-sm text-text-dark rounded-xl bg-bg-light px-3 py-2.5">
+        <p class="crm-aviso mt-3 text-sm text-text-dark">
           Ya hay un aviso previo. Corregir el teléfono no retira ese mensaje ni revoca su enlace.
           Si se envió a otra persona, pide a administración que revise el acceso al informe.
         </p>
@@ -352,7 +352,7 @@
         <!-- La paciente escribió por WhatsApp antes de ir a la clínica: ya
              tiene ficha, sin PAC. Se vincula, no se duplica — pero lo decide
              ella viendo el nombre: madre e hija comparten WhatsApp. -->
-        <div class="mt-4 rounded-xl bg-bg-light px-3 py-3 text-sm text-text-dark" role="status">
+        <div class="crm-aviso mt-4 text-sm text-text-dark" role="status">
           <p>
             El <span class="tabular-nums font-medium">{{ candidata.telefono }}</span> ya tiene una ficha sin PAC:
             <strong>{{ candidata.ficha.nombre ?? 'un contacto de WhatsApp sin nombre' }}</strong>.

@@ -284,11 +284,50 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-text-muted);
   }
+  /* Firefox no entiende ::-webkit-scrollbar y pintaba las barras gruesas del
+     sistema. Solo ahí: en Chrome, `scrollbar-color` anularía el estilo de arriba. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+  }
 }
 
 /* ==========================================================================
    Animaciones & Micro-interacciones (2026 Spring Easing & Hardware Accelerated)
    ========================================================================== */
+/* Aviso en caja: la nota que acompaña a un formulario o a una fila («El enlace
+   venció…», «Ya hay un aviso previo…»). Había 30 armados a mano con ocho
+   rellenos distintos (px-3/py-2, px-3.5/py-2.5, p-3…): uno solo. El tono
+   crítico es para lo que impide seguir o no se deshace; el neutro, para lo que
+   conviene saber. Tamaño y color del texto los pone la plantilla (`text-xs`,
+   `text-sm`); el `role` también (`status`, `alert`, `note`). */
+.crm-aviso {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--color-bg-light);
+}
+.crm-aviso.crm-aviso-critico {
+  background: var(--color-critical-bg);
+}
+
+/* Fila de chips o pestañas que se desliza en horizontal cuando no cabe: sin
+   barra (en escritorio caben; en el teléfono se arrastra con el dedo). */
+.crm-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.crm-chips::-webkit-scrollbar {
+  display: none;
+}
+
 /* El globo de `appAyuda` (shared/directives/ayuda.directive.ts): oscuro y
    pequeño, para no confundirse con un panel ni con un aviso. No recibe el
    puntero: es una etiqueta, no algo que se pueda tocar. */

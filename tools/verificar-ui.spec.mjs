@@ -149,3 +149,9 @@ test('una explicación no va en title: no llega al teléfono', () => {
   assert.deepEqual(revisarPlantilla(`<span appAyuda="${larga}">Cerradas</span><button title="Copiar PAC" aria-label="Copiar PAC"></button>
     <app-empty-state title="${larga}" />`), []);
 });
+
+test('la nota en caja usa crm-aviso, no fondo y relleno a mano', () => {
+  assert.deepEqual(revisarPlantilla('<p class="mt-3 text-sm rounded-xl bg-bg-light px-3 py-2.5">Nota</p>').map(p => p.regla), ['aviso-a-mano']);
+  assert.deepEqual(revisarPlantilla('<p class="rounded-xl bg-critical-bg px-3.5 py-2.5 text-xs">Nota</p>').map(p => p.regla), ['aviso-a-mano']);
+  assert.deepEqual(revisarPlantilla('<p class="crm-aviso crm-aviso-critico mt-3 text-sm">Nota</p><li class="rounded-xl border border-border bg-bg-light px-3 py-2.5">Fila</li>'), []);
+});
